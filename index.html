@@ -43,7 +43,7 @@ nav.solid{background:rgba(6,8,12,.78);backdrop-filter:blur(14px);-webkit-backdro
 .links{display:flex;gap:.3rem;list-style:none;align-items:center}
 .links a{font-size:.85rem;color:var(--mut);padding:.45rem .85rem;border-radius:99px;transition:color .2s,background .2s}
 .links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
-.links .cta{background:var(--text);color:#06080c;font-weight:700}
+.links .cta{background:var(--text);color:var(--bg);font-weight:700}
 .links .cta:hover{background:var(--g);color:#04110b}
 .burger{display:none;background:none;border:1px solid var(--line2);border-radius:10px;width:42px;height:42px;color:var(--text);font-size:1.1rem;cursor:pointer}
 
@@ -53,7 +53,7 @@ nav.solid{background:rgba(6,8,12,.78);backdrop-filter:blur(14px);-webkit-backdro
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(61,245,165,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,245,165,0)}100%{box-shadow:0 0 0 0 rgba(61,245,165,0)}}
 h1.name{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,9.2vw,8rem);line-height:.95;letter-spacing:-.045em;margin:1.4rem 0 1rem}
-h1.name .l2{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 8s ease-in-out infinite alternate}
+h1.name .l2{display:block;padding-bottom:.1em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 8s ease-in-out infinite alternate}
 @keyframes shift{to{background-position:100% 0}}
 .role{font-family:var(--mono);font-size:clamp(1rem,2.2vw,1.45rem);color:var(--text);min-height:2.2rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .role .pre{color:var(--g)}
@@ -195,10 +195,138 @@ h2.h em{font-style:normal;background:var(--grad);-webkit-background-clip:text;ba
 .mail:hover{color:var(--g)}
 .soc{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
 .soc a{padding:.8rem 1.3rem;border:1px solid var(--line2);border-radius:14px;font-size:.9rem;transition:all .25s var(--ease);font-family:var(--mono)}
-.soc a:hover{background:var(--text);color:#06080c;transform:translateY(-4px)}
+.soc a:hover{background:var(--text);color:var(--bg);transform:translateY(-4px)}
 .ph{font-family:var(--mono);color:var(--mut);font-size:.85rem;margin-top:1.4rem}
 footer{border-top:1px solid var(--line);padding:1.6rem 0;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* theme toggle + nav */
+.navr{display:flex;align-items:center;gap:.6rem}
+.tbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--text);cursor:pointer;font-size:1rem;transition:all .25s var(--ease)}
+.tbtn:hover{background:var(--text);color:var(--bg);transform:rotate(25deg)}
+[data-theme=light]{--bg:#f5f7fb;--bg2:#e9edf5;--panel:#ffffff;--panel2:#f1f4fa;--line:rgba(12,24,48,.1);--line2:rgba(12,24,48,.2);--text:#0c1220;--mut:#44506a;--dim:#74809a;--g:#0a9d66;--b:#3a6df0;--v:#7a3df0;--a:#c97a00;--grad:linear-gradient(100deg,#0a9d66 0%,#3a6df0 55%,#7a3df0 100%)}
+[data-theme=light] nav.solid{background:rgba(245,247,251,.86)}
+[data-theme=light] .links a:hover,[data-theme=light] .btn.g:hover{background:rgba(12,24,48,.06)}
+[data-theme=light] .log,[data-theme=light] .simlog{background:#f1f4fa}
+[data-theme=light] .kpi .ic,[data-theme=light] .badge{background:rgba(12,24,48,.05)}
+[data-theme=light] .proj.big{background:linear-gradient(135deg,#e6eeff,#fff 60%)}
+[data-theme=light] .stats{background:linear-gradient(180deg,rgba(12,24,48,.03),transparent)}
+[data-theme=light] .card-float{box-shadow:0 30px 60px -30px rgba(12,24,48,.25)}
+[data-theme=light] .btn.p,[data-theme=light] .newtag,[data-theme=light] .links .cta:hover,[data-theme=light] .fab a:hover,[data-theme=light] .fab button:hover{color:#fff}
+[data-theme=light] .modal{background:rgba(12,24,48,.45)}
+[data-theme=light] .logo i{color:#fff}
+[data-theme=light] .chip.red{color:#d63a3a;border-color:rgba(214,58,58,.4)}
+@media(max-width:900px){[data-theme=light] .links{background:rgba(245,247,251,.97)}}
+
+/* security */
+.sec-wrap{display:grid;grid-template-columns:340px 1fr;gap:1.4rem;margin-top:3rem}
+.layers{display:grid;gap:.6rem;align-content:start}
+.layer{display:flex;align-items:center;gap:.9rem;text-align:left;width:100%;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer;transition:all .3s var(--ease)}
+.layer:hover{border-color:var(--line2);transform:translateX(4px)}
+.layer.on{border-color:var(--g);background:linear-gradient(90deg,rgba(61,245,165,.12),var(--panel));transform:translateX(8px)}
+.layer .n{font-family:var(--mono);font-size:.72rem;color:var(--g);width:1.6rem;flex-shrink:0}
+.layer b{display:block;font-size:.98rem}
+.layer small{color:var(--mut);font-size:.78rem}
+.detail{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:24px;padding:2rem;min-height:440px}
+.detail h3{font-family:var(--disp);font-size:1.8rem;letter-spacing:-.02em;margin-bottom:.4rem}
+.detail>p{color:var(--mut)}
+.thr{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.1rem 0 1.4rem}
+.chip.red{border-color:rgba(255,107,107,.45);color:#ff8a8a}
+.ctl{display:grid;gap:.55rem}
+.ctl div{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .95rem;border:1px solid var(--line);border-radius:12px;background:var(--bg2);font-size:.92rem;color:var(--mut);opacity:0;animation:ctlin .5s var(--ease) forwards}
+@keyframes ctlin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.ctl div::before{content:"\2713";color:var(--g);font-weight:700}
+.sim{margin-top:1.4rem}
+.simbtn{background:transparent;color:var(--text);cursor:pointer;font:700 .85rem var(--body);padding:.7rem 1.2rem}
+.simlog{margin-top:1rem;background:#05070b;border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;font-family:var(--mono);font-size:.76rem;line-height:1.85;color:var(--mut);min-height:92px}
+.simlog div{animation:lin .4s var(--ease) both}
+.simlog .ok{color:var(--g)}.simlog .wr{color:var(--a)}
+
+/* impact */
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.imp-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;margin-top:1.2rem}
+.cardx{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:2rem}
+.cardx h3{font-family:var(--disp);font-size:1.3rem;margin-bottom:.3rem}
+.cardx .cap{color:var(--mut);font-size:.88rem;margin-bottom:1.5rem}
+.ba{display:grid;gap:1.1rem}
+.ba small{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.72rem;color:var(--mut);margin-bottom:.4rem}
+.ba small span:last-child{color:var(--g)}
+.barx{height:12px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.barx+.barx{margin-top:5px}
+.barx i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.6s var(--ease)}
+.barx.before i{background:linear-gradient(90deg,#ff6b6b,#ffb54a)}
+.barx.after i{background:var(--grad)}
+.on .barx i{width:var(--w)}
+.legend{display:flex;gap:1.2rem;margin-top:1.3rem;font-family:var(--mono);font-size:.68rem;color:var(--dim)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem;background:linear-gradient(90deg,#ff6b6b,#ffb54a)}
+.legend span+span::before{background:var(--grad)}
+.rings{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem 1rem}
+.ring{text-align:center}
+.rw{position:relative;width:120px;height:120px;margin:0 auto .6rem}
+.rw svg{width:120px;height:120px;transform:rotate(-90deg)}
+.rw circle{fill:none;stroke-width:9;stroke-linecap:round}
+.rw .tr{stroke:var(--bg2)}
+.rw .pg{stroke:url(#rg);stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.8s var(--ease)}
+.ring.on .pg{stroke-dashoffset:var(--o)}
+.rw b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:1.45rem;letter-spacing:-.02em}
+.ring span{font-size:.82rem;color:var(--mut);display:block;line-height:1.35}
+
+/* case study modal */
+.csb{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;margin-left:1.2rem;background:none;border:1px solid var(--line2);color:var(--text);font:500 .74rem var(--mono);padding:.4rem .85rem;border-radius:99px;cursor:pointer;transition:all .25s var(--ease)}
+.csb:hover{background:var(--g);color:#04110b;border-color:var(--g);gap:.8rem}
+.proj{cursor:pointer}
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(3,5,9,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal.open{display:flex;animation:fadein .3s}
+@keyframes fadein{from{opacity:0}}
+.mbox{width:min(920px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:26px;padding:2.2rem;position:relative;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.mclose{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--text);cursor:pointer;font-size:1.2rem}
+.mclose:hover{background:var(--text);color:var(--bg)}
+.mbox h3{font-family:var(--disp);font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.03em;line-height:1.05;margin:.3rem 0 1.2rem;padding-right:3rem}
+.cs3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.4rem 0}
+.cs3>div{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.cs3 h5{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--g);text-transform:uppercase;margin-bottom:.5rem;font-weight:500}
+.cs3 p{font-size:.9rem;color:var(--mut)}
+.arch{display:grid;margin:1rem 0 1.2rem;justify-items:center;padding:1.4rem;border:1px dashed var(--line2);border-radius:18px;background:var(--bg2)}
+.tier{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center}
+.tn{padding:.5rem .95rem;border:1px solid var(--line2);border-radius:12px;background:var(--panel);font-family:var(--mono);font-size:.74rem;animation:tnin .6s var(--ease) both}
+@keyframes tnin{from{opacity:0;transform:translateY(12px)}}
+.t0 .tn{border-color:var(--b)}.t1 .tn{border-color:var(--v)}.t2 .tn{border-color:var(--g)}.t3 .tn{border-color:var(--a)}
+.flow{width:2px;height:26px;background:repeating-linear-gradient(to bottom,var(--g) 0 6px,transparent 6px 12px);background-size:2px 12px;animation:flowdown .8s linear infinite}
+@keyframes flowdown{to{background-position:0 12px}}
+body.lock{overflow:hidden}
+
+/* now, voices */
+.nowg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.nowc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:1.7rem;transition:transform .35s var(--ease),border-color .3s}
+.nowc:hover{transform:translateY(-6px);border-color:var(--line2)}
+.nowc h3{font-family:var(--disp);font-size:1.25rem;display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.nowc ul{list-style:none;display:grid;gap:.75rem}
+.nowc li{color:var(--mut);font-size:.93rem;padding-left:1.3rem;position:relative}
+.nowc li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--g)}
+.vstrip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem 0 1.4rem;margin-top:2rem}
+.vq{min-width:min(420px,86%);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:1.6rem;flex:0 0 auto}
+.vq p{font-family:var(--disp);font-size:1.15rem;line-height:1.4;letter-spacing:-.01em}
+.vq small{display:block;margin-top:1rem;color:var(--mut);font-family:var(--mono);font-size:.72rem}
+
+/* copy, fab, toast */
+.copyrow{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
+.cp{background:transparent;color:var(--text);border:1px solid var(--line2);border-radius:14px;padding:.75rem 1.3rem;font:500 .85rem var(--mono);cursor:pointer;transition:all .25s var(--ease)}
+.cp:hover{background:var(--g);color:#04110b;border-color:var(--g);transform:translateY(-3px)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;flex-direction:column;gap:.55rem;opacity:0;transform:translateY(20px);pointer-events:none;transition:all .4s var(--ease)}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab a,.fab button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:700 .85rem var(--mono);cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:all .25s var(--ease)}
+.fab a:hover,.fab button:hover{background:var(--g);color:#04110b;transform:scale(1.1)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:.7rem 1.2rem;border-radius:99px;font-family:var(--mono);font-size:.78rem;opacity:0;pointer-events:none;transition:all .35s var(--ease);z-index:400}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .sec-wrap,.imp-grid,.nowg,.cs3{grid-template-columns:1fr}
+  .stats.four{grid-template-columns:repeat(2,1fr)}
+  .layer.on{transform:none}
+  .mbox{padding:1.6rem 1.2rem}
+  .csb{margin-left:0;display:flex;width:fit-content}
+}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -218,21 +346,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<script>try{var __t=localStorage.getItem('go-theme');if(__t)document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
 </head>
 <body>
 <div id="bar"></div><div class="grid-bg"></div><div id="glow"></div>
 
 <nav id="nav"><div class="wrap nav-in">
   <a href="#top" class="logo"><i>GO</i>George Ochieng</a>
+  <div class="navr">
   <ul class="links" id="links">
     <li><a href="#devsecops">DevSecOps</a></li>
     <li><a href="#work">Work</a></li>
+    <li><a href="#impact">Impact</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#about">Profile</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="#contact" class="cta">Let's talk</a></li>
   </ul>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Switch between light and dark theme"></button>
   <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  </div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -312,9 +445,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
   </div>
 </div></section>
 
+<!-- SECURITY -->
+<section id="security" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow rv">02 · Security mindset</div>
+  <h2 class="h rv">Defence in depth, <em>one layer at a time.</em></h2>
+  <p class="sub rv d1">Pick a layer to see the threats it stops, the controls I run in production, and what happens when an attacker tries.</p>
+  <div class="sec-wrap rv"><div class="layers" id="layers"></div><div class="detail" id="detail"></div></div>
+</div></section>
+
 <!-- WORK -->
 <section id="work"><div class="wrap">
-  <div class="eyebrow rv">02 · Selected work</div>
+  <div class="eyebrow rv">03 · Selected work</div>
   <h2 class="h rv">Production systems, <em>not prototypes.</em></h2>
 
   <div class="work-grid">
@@ -369,15 +510,42 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
   </div>
 </div></section>
 
+<!-- IMPACT -->
+<section id="impact" style="background:var(--bg2)"><div class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3df5a5"/><stop offset=".55" stop-color="#5b8cff"/><stop offset="1" stop-color="#a46bff"/></linearGradient></defs></svg>
+  <div class="eyebrow rv">04 · Impact</div>
+  <h2 class="h rv">Numbers that <em>moved.</em></h2>
+  <p class="sub rv d1">Measured outcomes from production work at Riana Infotech, Smartpay, TenderSoko, Frontline Research and Ujuzi.</p>
+  <div class="stats four rv" style="margin-top:3rem">
+    <div class="stat"><b data-n="20" data-s="K+">0</b><span>Events per minute</span></div>
+    <div class="stat"><b data-n="50" data-s="K+">0</b><span>Platform users</span></div>
+    <div class="stat"><b data-n="15" data-s="K+">0</b><span>Borrowers automated</span></div>
+    <div class="stat"><b data-n="3" data-s="M+">0</b><span>KES via M-Pesa monthly</span></div>
+  </div>
+  <div class="imp-grid">
+    <div class="cardx rv" id="ba"></div>
+    <div class="cardx rv d1">
+      <h3>Reliability and quality</h3>
+      <p class="cap">Production health across client and platform systems.</p>
+      <div class="rings">
+        <div class="ring rv" style="--o:.3"><div class="rw"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52"/></svg><b>99.9%</b></div><span>Uptime across 31+ client systems</span></div>
+        <div class="ring rv d1" style="--o:16.3"><div class="rw"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52"/></svg><b>95%</b></div><span>Test coverage on Go services</span></div>
+        <div class="ring rv d2" style="--o:32.7"><div class="rw"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52"/></svg><b>90%</b></div><span>Fewer security incidents with JWT and RBAC</span></div>
+        <div class="ring rv d3" style="--o:98"><div class="rw"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52"/></svg><b>70%</b></div><span>Faster check-in at high volume events</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <!-- EXPERIENCE -->
-<section id="experience" style="background:var(--bg2)"><div class="wrap">
-  <div class="eyebrow rv">03 · Experience</div>
+<section id="experience"><div class="wrap">
+  <div class="eyebrow rv">05 · Experience</div>
   <h2 class="h rv">Five years in the trenches of <em>African fintech.</em></h2>
   <div class="tl">
     <div class="job now rv">
       <div class="dt">OCT 2026 to PRESENT</div>
       <h3>Riana Infotech (Marezi)</h3>
-      <div class="rl">DevSecOps Engineer, interim, alongside Software Developer role</div>
+      <div class="rl">DevSecOps Engineer, alongside Software Developer role</div>
       <ul>
         <li>Moved client deployments from manual, untracked releases to <b>GitLab version control</b> and a shared baseline pipeline across the product line</li>
         <li>Added <b>SAST and dependency scanning</b> stages to CI/CD, with pipelines passing green end to end on first run</li>
@@ -451,8 +619,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
 </div></section>
 
 <!-- ABOUT -->
-<section id="about"><div class="wrap">
-  <div class="eyebrow rv">04 · Profile</div>
+<section id="about" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow rv">06 · Profile</div>
   <h2 class="h rv">Backend reliability, <em>frontend craft, security by default.</em></h2>
   <div class="about">
     <div class="rv">
@@ -462,7 +630,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
       <p>Right now I am going deeper on <b>AppSec and DevSecOps</b>, holding Cisco certifications in Ethical Hacking and Cyber Threat Management, and working toward AWS AI/ML qualifications after Udacity's AWS AI Practitioner Challenge.</p>
     </div>
     <div class="side rv d1">
-      <div class="box"><h4>Current positions</h4><div>DevSecOps Engineer (interim)<small>Riana Infotech, Oct 2026 to present</small></div><div>CX Portals System Lead<small>Riana Infotech, Dec 2024 to present</small></div><div>Software Engineer<small>Smartpay Network, Oct 2024 to present</small></div><div>Co-Founder<small>Ujuzi Digital Creations, Mar 2024 to present</small></div></div>
+      <div class="box"><h4>Current positions</h4><div>DevSecOps Engineer<small>Riana Infotech, Oct 2026 to present</small></div><div>CX Portals System Lead<small>Riana Infotech, Dec 2024 to present</small></div><div>Software Engineer<small>Smartpay Network, Oct 2024 to present</small></div><div>Co-Founder<small>Ujuzi Digital Creations, Mar 2024 to present</small></div></div>
       <div class="box"><h4>Education</h4><div>BSc Information Science<small>Kenyatta University, 2017 to 2021, Second Class Upper</small></div><div>Diploma in ICT<small>Institute of Advanced Technology</small></div></div>
       <div class="box"><h4>Certifications</h4><div>API Security Fundamentals<small>APIsec University, 2025</small></div><div>Ethical Hacker<small>Cisco, 2025</small></div><div>JavaScript Essentials 1<small>Cisco, 2025</small></div><div>Cyber Threat Management<small>Cisco, 2024</small></div></div>
       <div class="box"><h4>Languages</h4><div>English (Professional)</div><div>Swahili (Native)</div></div>
@@ -471,8 +639,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
 </div></section>
 
 <!-- STACK -->
-<section id="stack" style="background:var(--bg2)"><div class="wrap">
-  <div class="eyebrow rv">05 · Toolbox</div>
+<section id="stack"><div class="wrap">
+  <div class="eyebrow rv">07 · Toolbox</div>
   <h2 class="h rv">Stack <em>and tools.</em></h2>
   <div class="stk">
     <div class="sc rv"><h3>Backend and languages</h3><div class="pills"><span class="pill hot">Laravel / PHP</span><span class="pill hot">Go</span><span class="pill">Node.js</span><span class="pill">Python / FastAPI</span><span class="pill">.NET 6 / C#</span><span class="pill">Java / Spring Boot</span><span class="pill">Django</span><span class="pill">TypeScript</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span></div></div>
@@ -482,9 +650,39 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
   </div>
 </div></section>
 
+<!-- VOICES (hidden until quotes are added in the script) -->
+<section id="voices" hidden><div class="wrap">
+  <div class="eyebrow rv">Kind words</div>
+  <h2 class="h rv">What colleagues and clients <em>say.</em></h2>
+  <div class="vstrip" id="vstrip"></div>
+</div></section>
+
+<!-- NOW -->
+<section id="now" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow rv">08 · Now and learning</div>
+  <h2 class="h rv">What I am <em>building and studying.</em></h2>
+  <div class="nowg">
+    <div class="nowc rv"><h3><i class="pulse"></i>Building</h3><ul>
+      <li>Baseline secure pipelines for every product in the portfolio</li>
+      <li>Go microservices and Kafka pipelines at Smartpay Network</li>
+      <li>ISMS policies and evidence for a SOC 2 Type II engagement</li>
+    </ul></div>
+    <div class="nowc rv d1"><h3><i class="pulse" style="background:var(--b)"></i>Learning</h3><ul>
+      <li>Application security and DevSecOps in depth</li>
+      <li>AWS AI and ML qualifications, after Udacity's AWS AI Practitioner Challenge</li>
+      <li>Infrastructure as code and container management for client installs</li>
+    </ul></div>
+    <div class="nowc rv d2"><h3><i class="pulse" style="background:var(--v)"></i>Recently earned</h3><ul>
+      <li>API Security Fundamentals, APIsec University, 2025</li>
+      <li>Ethical Hacker and JavaScript Essentials 1, Cisco, 2025</li>
+      <li>Cyber Threat Management, Cisco, 2024</li>
+    </ul></div>
+  </div>
+</div></section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact"><div class="wrap">
-  <div class="eyebrow rv" style="justify-content:center">06 · Contact</div>
+  <div class="eyebrow rv" style="justify-content:center">09 · Contact</div>
   <h2 class="h rv">Let's build something <em>worth shipping, securely.</em></h2>
   <p class="sub rv d1">Open to full-time roles, contract work and interesting problems. Backend architect, full stack engineer or DevSecOps, from spec to production across multiple countries.</p>
   <a href="mailto:ochiengbuilds@gmail.com" class="mail rv">ochiengbuilds@gmail.com</a>
@@ -495,10 +693,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
     <a href="https://riana.co" target="_blank" rel="noopener">Riana Infotech &nearr;</a>
   </div>
   <div class="ph">+254 745 058 878</div>
+  <div class="copyrow rv"><button class="cp" type="button" data-copy="ochiengbuilds@gmail.com">Copy email</button><button class="cp" type="button" data-copy="+254745058878">Copy phone</button></div>
 </div></section>
 </main>
 
 <footer><div class="wrap"><span>&copy; 2026 George Ochieng · Nairobi, Kenya</span><span>Full Stack and DevSecOps Engineer</span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Case study"><div class="mbox" id="mbox"></div></div>
+<div class="fab" id="fab">
+  <a href="https://linkedin.com/in/george-ochieng-a3b9b1193" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">in</a>
+  <button type="button" data-copy="ochiengbuilds@gmail.com" aria-label="Copy email" title="Copy email">@</button>
+  <a href="#top" aria-label="Back to top" title="Back to top">&uarr;</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -584,6 +791,88 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
     });
     c.addEventListener('mouseleave',function(){c.style.transform=''});
   })}
+
+  // ---- theme ----
+  var root=document.documentElement,tb=$('#themeBtn');
+  function setTheme(t){if(t==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');tb.textContent=t==='light'?'☾':'☀'}
+  setTheme(root.getAttribute('data-theme')==='light'?'light':'dark');
+  tb.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='light'?'dark':'light';setTheme(n);try{localStorage.setItem('go-theme',n)}catch(e){}});
+
+  // ---- toast, copy, fab ----
+  var toastEl=$('#toast'),tt;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},2200)}
+  function copyText(t){
+    function ok(){toast('Copied '+t)}
+    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);r?ok():toast('Copy blocked, please select the text')}
+    try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+  }
+  $$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copyText(b.dataset.copy)})});
+  var fab=$('#fab');
+  window.addEventListener('scroll',function(){fab.classList.toggle('on',document.documentElement.scrollTop>700)},{passive:true});
+
+  // ---- security layers ----
+  var LAY=[
+    {n:"Edge and transport",s:"TLS and hardened proxies",b:"Everything public sits behind hardened proxies with encrypted transport.",thr:["Eavesdropping","Man in the middle","A02 Cryptographic Failures"],ctl:["TLS on every deployment with Let's Encrypt certificates","Hardened Apache and Nginx reverse proxies in front of each client app","Guidance for client IT teams on securing the servers they host"],sim:[["> attacker: sniffs traffic on public wifi",""],["x blocked: payload is encrypted with TLS","ok"],["+ nothing readable captured","ok"]]},
+    {n:"Identity and access",s:"JWT, RBAC, LDAP",b:"Every request is authenticated and every role is least privilege.",thr:["Broken access control","Credential abuse","A01 Broken Access Control","A07 Authentication Failures"],ctl:["JWT auth and RBAC in Go middleware, which cut security incidents by 90%","LDAP sign in for enterprise bank deployments","Laravel Passport for API tokens","Separate roles for customers, operators and admins"],sim:[["> attacker: replays an expired token",""],["x 401 rejected at middleware","ok"],["> attacker: operator tries an admin route",""],["x 403 forbidden by RBAC","ok"]]},
+    {n:"Application code",s:"SAST, validation, tests",b:"Bugs are cheaper to fix at commit time than in an audit.",thr:["SQL injection","Cross site scripting","A03 Injection","A04 Insecure Design"],ctl:["SAST stage on every push","Parameterised queries through framework ORMs","95% test coverage on Go services","Scanner findings triaged and fixed against SLA targets"],sim:[["> attacker: submits ' OR 1=1 -- in a login form",""],["x blocked: parameterised query treats it as plain text","ok"],["+ SAST would flag the unsafe pattern at commit","ok"]]},
+    {n:"Supply chain and pipeline",s:"SCA, GitLab, containers",b:"Third party code and the delivery path are checked, not trusted.",thr:["Vulnerable dependencies","Tampered releases","A06 Vulnerable Components","A08 Integrity Failures"],ctl:["Dependency (SCA) scanning in the pipeline","GitLab version control with branch protection","Containerised builds instead of manual copy and paste deploys","Secrets kept out of repositories"],sim:[["> attacker: relies on a package with a known CVE",""],["x pipeline fails at the dependency stage","ok"],["+ release held until the package is upgraded","ok"]]},
+    {n:"Data and tenancy",s:"Isolation and encryption",b:"One client's data can never be reached through another client's session.",thr:["Cross tenant data leaks","Data theft","A02 Cryptographic Failures"],ctl:["Separate database per client for each product","Encryption at rest on AWS hosted databases","Documented backup and recovery policy with defined retention","Client hosted setups keep the database on its own server behind the firewall"],sim:[["> attacker: tenant A user guesses a tenant B record id",""],["x nothing found: tenant B lives in a different database","ok"],["+ no cross tenant path exists to exploit","ok"]]},
+    {n:"Detection and response",s:"Monitoring, alerts, SLAs",b:"If something slips through, I want to know in minutes, not months.",thr:["Silent breaches","Slow incident response","A09 Logging and Monitoring Failures"],ctl:["Prometheus and Grafana monitoring on the multi-tenant hosting server","Alerts delivered by email to engineering","Vulnerability SLA targets: critical in 7 days, high in 30","ISMS policies and evidence for SOC 2 Type II"],sim:[["> attacker: probes the server with repeated requests",""],["! alert: abnormal traffic spike detected","wr"],["+ engineer notified by email and investigating","ok"]]}
+  ];
+  var lw=$('#layers'),dt=$('#detail'),simT=[];
+  lw.innerHTML=LAY.map(function(L,i){return '<button class="layer" type="button"><span class="n">0'+(i+1)+'</span><span><b>'+L.n+'</b><small>'+L.s+'</small></span></button>'}).join('');
+  function showLayer(i){
+    simT.forEach(clearTimeout);simT=[];
+    var L=LAY[i];
+    $$('.layer',lw).forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
+    dt.innerHTML='<div class="cat">Layer '+(i+1)+' of '+LAY.length+'</div><h3>'+L.n+'</h3><p>'+L.b+'</p><div class="thr">'+L.thr.map(function(x){return '<span class="chip red">'+x+'</span>'}).join('')+'</div><div class="ctl">'+L.ctl.map(function(x,k){return '<div style="animation-delay:'+(k*.1)+'s">'+x+'</div>'}).join('')+'</div><div class="sim"><button class="btn g simbtn" type="button">&#9654; Run attack simulation</button><div class="simlog" id="simlog"></div></div>';
+    $('.simbtn',dt).addEventListener('click',function(){
+      simT.forEach(clearTimeout);simT=[];
+      var lg=$('#simlog');lg.innerHTML='';
+      L.sim.forEach(function(l,k){simT.push(setTimeout(function(){var d=document.createElement('div');if(l[1])d.className=l[1];d.textContent=l[0];lg.appendChild(d)},k*(reduce?0:650)))});
+    });
+  }
+  $$('.layer',lw).forEach(function(b,i){b.addEventListener('click',function(){showLayer(i)})});
+  showLayer(0);
+
+  // ---- impact bars ----
+  var BA=[["Release cycle","5 days to under 48 hours",40],["Environment setup time","70% less",30],["Manual check-in time","70% less",30],["Database query time","50% less",50],["Reporting time","40% less",60],["Duplicated code","40% less",60]];
+  $('#ba').innerHTML='<h3>Before and after</h3><p class="cap">Relative change in production, with the starting point as 100%.</p><div class="ba">'+BA.map(function(r,i){return '<div><small><span>'+r[0]+'</span><span>'+r[1]+'</span></small><div class="barx before"><i style="--w:100%;transition-delay:'+(i*.12)+'s"></i></div><div class="barx after"><i style="--w:'+r[2]+'%;transition-delay:'+(i*.12+.25)+'s"></i></div></div>'}).join('')+'</div><div class="legend"><span>Before</span><span>After</span></div>';
+
+  // ---- case studies ----
+  var CS={
+    "Q-SYS Customer Experience Platform":{c:"Challenge: one product, 31+ institutions",ch:"Serve banks, an airline and a hospital across five countries, each with its own branding, languages, login system and hosting, without splitting into dozens of separate products.",ap:"A multi-tenant Laravel core with React and Next.js front ends, .NET 6 services for queue management, Pusher for real-time updates, LDAP for enterprise sign in and Africa's Talking for SMS. PM2 on Apache and AWS EC2 keeps clients isolated, and GitLab CI cut releases from five days to under 48 hours.",re:[["31+","Clients"],["5","Countries"],["99.9%","Uptime"],["93+","PM2 processes"]],tiers:[["Branch kiosks","Web portals","SMS and WhatsApp"],["React and Next.js front ends"],["Laravel API","Passport auth","LDAP"],[".NET 6 queue services","Pusher real-time","Africa's Talking"],["MySQL database per client","AWS EC2, Apache, PM2"]],stack:["Laravel","React","Next.js",".NET 6","MySQL","AWS EC2","Pusher","PM2","GitLab CI"]},
+    "Smartpay Network":{c:"Challenge: move money fast and safely",ch:"Move money for 50,000+ users on a blockchain backed platform where every request must be authenticated, fast and reliable under load.",ap:"Split the platform into 10+ Go microservices (auth, wallets, transactions, adapters) joined by Kafka pipelines, with JWT and RBAC middleware at every boundary and reusable Go packages in place of copied HTTP clients.",re:[["20K+","Events per minute"],["90%","Fewer incidents"],["95%","Test coverage"],["40%","Less duplication"]],tiers:[["Mobile and web clients"],["JWT and RBAC middleware"],["Auth service","Wallet service","Transaction service","Adapters"],["Kafka event pipelines","gRPC"],["PostgreSQL","Docker and GitLab CI"]],stack:["Go","Kafka","gRPC","PostgreSQL","Docker","JWT","GitLab CI"]},
+    "NEAT Deals: Hype Engine":{c:"Challenge: premium nightlife bookings",ch:"Give nightclubs a premium way to sell VIP tables while promoters and admins manage bookings and payments in one place.",ap:"A React and Vite front end on a FastAPI backend, Stripe payments, promoter dashboards and an admin panel. Deployed on AWS EC2 behind Nginx with GitHub Actions CI/CD, designed and built from zero to deployment.",re:[["3","User roles"],["1","Platform end to end"]],tiers:[["Guests","Promoters","Admins"],["React and Vite"],["FastAPI"],["Stripe payments","Database"],["Nginx on AWS EC2","GitHub Actions"]],stack:["React","Vite","FastAPI","Stripe","AWS EC2","Nginx","GitHub Actions"]},
+    "TenderSoko Platform":{c:"Challenge: a trusted tender marketplace",ch:"Create a marketplace where buyers and suppliers can find tenders, transact and pay online with confidence.",ap:"A Laravel backend with 8+ REST APIs, a React front end, DPO payment integration, affiliate commission tracking, Redis caching and schema tuning for speed.",re:[["1,200+","Users in 6 months"],["50%","Faster queries"],["0","Security incidents"]],tiers:[["Buyers and suppliers"],["React front end"],["Laravel REST APIs"],["DPO payments","Affiliate tracking","Redis cache"],["MySQL"]],stack:["Laravel","React","MySQL","Redis","DPO"]},
+    "Ujuzi Digital Creations":{c:"Challenge: get Kenyan businesses online",ch:"Help businesses go from no web presence to full e-commerce with local payments, search visibility and reliable hosting.",ap:"Custom builds in React, Vue and Laravel plus WordPress and WooCommerce, M-Pesa checkout integrations, technical SEO and monitored hosting.",re:[["15+","Sites shipped"],["35%","Revenue lift"],["3+","Google page one"],["99.9%","Uptime"]],tiers:[["Shoppers and customers"],["React, Vue and WordPress sites"],["Laravel CMS","WooCommerce"],["M-Pesa gateway"],["Monitored hosting"]],stack:["React","Vue.js","Laravel","WordPress","M-Pesa API"]}
+  };
+  var modal=$('#modal'),mbox=$('#mbox'),lastF=null;
+  function openCS(key,cat){
+    var d=CS[key];if(!d)return;
+    lastF=document.activeElement;
+    mbox.innerHTML='<button class="mclose" type="button" aria-label="Close">&times;</button><div class="cat">'+cat+'</div><h3>'+key+'</h3><div class="cs3"><div><h5>Challenge</h5><p>'+d.ch+'</p></div><div><h5>Approach</h5><p>'+d.ap+'</p></div><div><h5>Outcome</h5><p>'+d.re.map(function(r){return r[0]+' '+r[1].toLowerCase()}).join(', ')+'.</p></div></div><div class="cat">Architecture</div><div class="arch">'+d.tiers.map(function(t,i){return (i?'<div class="flow"></div>':'')+'<div class="tier t'+Math.min(i,4)+'">'+t.map(function(n,j){return '<span class="tn" style="animation-delay:'+(i*.15+j*.07)+'s">'+n+'</span>'}).join('')+'</div>'}).join('')+'</div><div class="mini">'+d.re.map(function(r){return '<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('')+'</div><div class="tags">'+d.stack.map(function(s){return '<span class="chip">'+s+'</span>'}).join('')+'</div>';
+    modal.classList.add('open');document.body.classList.add('lock');
+    $('.mclose',mbox).addEventListener('click',closeCS);$('.mclose',mbox).focus();
+  }
+  function closeCS(){modal.classList.remove('open');document.body.classList.remove('lock');if(lastF&&lastF.focus)lastF.focus()}
+  modal.addEventListener('click',function(e){if(e.target===modal)closeCS()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeCS()});
+  $$('.proj').forEach(function(c){
+    var key=$('h3',c).textContent,cat=$('.cat',c).textContent;
+    if(!CS[key])return;
+    var b=document.createElement('button');b.type='button';b.className='csb';b.innerHTML='View case study <span>&rarr;</span>';
+    c.appendChild(b);
+    b.addEventListener('click',function(e){e.stopPropagation();openCS(key,cat)});
+    c.addEventListener('click',function(e){if(e.target.closest('a'))return;openCS(key,cat)});
+  });
+
+  // ---- testimonials: add real quotes here, the section appears automatically ----
+  var VOICES=[]; // example shape: {q:"Quote text",n:"Full name",r:"Role, Company"}
+  if(VOICES.length){
+    $('#vstrip').innerHTML=VOICES.map(function(v){var d=document.createElement('div');return '<div class="vq"><p>&ldquo;'+v.q+'&rdquo;</p><small>'+v.n+' · '+v.r+'</small></div>'}).join('');
+    $('#voices').hidden=false;
+  }
 })();
 </script>
 </body>
