@@ -1,720 +1,590 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="George Ochieng — Full Stack Engineer. Building scalable systems for African financial institutions.">
-  <meta property="og:title" content="George Ochieng — Full Stack Engineer">
-  <title>George Ochieng — Engineer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Ochieng | Full Stack and DevSecOps Engineer</title>
+<meta name="claude:search" content="Personal engineering portfolio for George Ochieng, a full stack and DevSecOps engineer in Nairobi. Dark, animated single page with a typing role headline, live counters, an animated CI/CD security pipeline, project cards, an experience timeline, skills and contact links. Resembles a modern developer portfolio or personal site.">
+<meta name="description" content="George Ochieng, Full Stack and DevSecOps Engineer. Building secure, scalable systems for African financial institutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080c;--bg2:#0b0f16;--panel:#0f141d;--panel2:#141b27;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --text:#e9eef6;--mut:#8f9bb0;--dim:#5d6a80;
+  --g:#3df5a5;--b:#5b8cff;--v:#a46bff;--a:#ffb54a;
+  --grad:linear-gradient(100deg,#3df5a5 0%,#5b8cff 55%,#a46bff 100%);
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--g);color:#04110b}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+section{position:relative;padding:110px 0}
+.mono{font-family:var(--mono)}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+/* ambient */
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(91,140,255,.13),transparent 60%)}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 75%);opacity:.5}
+main,header,footer{position:relative;z-index:1}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200}
 
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --paper: #f5f0e8;
-      --paper2: #ede8dc;
-      --paper3: #e5dfd0;
-      --ink: #1a1814;
-      --ink2: #3d3930;
-      --ink3: #7a7468;
-      --ink4: #b0a99a;
-      --rule: rgba(26,24,20,0.14);
-      --rule2: rgba(26,24,20,0.07);
-      --red: #c1310d;
-      --red2: #a02a0a;
-      --serif: 'Playfair Display', Georgia, serif;
-      --body: 'EB Garamond', Georgia, serif;
-      --mono: 'IBM Plex Mono', monospace;
-      --ease: cubic-bezier(0.16,1,0.3,1);
-    }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body { background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.65; overflow-x: hidden; cursor: none; }
-    ::selection { background: var(--ink); color: var(--paper); }
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-track { background: var(--paper); }
-    ::-webkit-scrollbar-thumb { background: var(--red); }
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(6,8,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.55rem}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;font-style:normal;color:#04110b;font-size:.8rem;font-weight:800}
+.links{display:flex;gap:.3rem;list-style:none;align-items:center}
+.links a{font-size:.85rem;color:var(--mut);padding:.45rem .85rem;border-radius:99px;transition:color .2s,background .2s}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.links .cta{background:var(--text);color:#06080c;font-weight:700}
+.links .cta:hover{background:var(--g);color:#04110b}
+.burger{display:none;background:none;border:1px solid var(--line2);border-radius:10px;width:42px;height:42px;color:var(--text);font-size:1.1rem;cursor:pointer}
 
-    body::after { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9000; mix-blend-mode: multiply; }
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px}
+.badge{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--line2);background:rgba(255,255,255,.03);padding:.4rem .95rem;border-radius:99px;font-family:var(--mono);font-size:.72rem;color:var(--mut)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(61,245,165,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,245,165,0)}100%{box-shadow:0 0 0 0 rgba(61,245,165,0)}}
+h1.name{font-family:var(--disp);font-weight:800;font-size:clamp(3rem,9.2vw,8rem);line-height:.95;letter-spacing:-.045em;margin:1.4rem 0 1rem}
+h1.name .l2{display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 8s ease-in-out infinite alternate}
+@keyframes shift{to{background-position:100% 0}}
+.role{font-family:var(--mono);font-size:clamp(1rem,2.2vw,1.45rem);color:var(--text);min-height:2.2rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.role .pre{color:var(--g)}
+.caret{display:inline-block;width:2px;height:1.2em;background:var(--g);margin-left:2px;animation:blink 1s steps(1) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:640px;color:var(--mut);font-size:1.12rem;margin:1.4rem 0 2rem}
+.lead b{color:var(--text);font-weight:500}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:14px;font-weight:700;font-size:.95rem;transition:transform .25s var(--ease),box-shadow .25s,background .2s;border:1px solid var(--line2)}
+.btn:hover{transform:translateY(-3px)}
+.btn.p{background:var(--grad);color:#04110b;border-color:transparent;box-shadow:0 10px 40px -10px rgba(61,245,165,.5)}
+.btn.p:hover{box-shadow:0 16px 50px -8px rgba(91,140,255,.6)}
+.btn.g:hover{background:rgba(255,255,255,.06)}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:center}
+.card-float{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:22px;padding:1.4rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);animation:bob 6s ease-in-out infinite;position:relative;overflow:hidden}
+.card-float::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.dots{display:flex;gap:6px;margin-bottom:1rem}.dots i{width:10px;height:10px;border-radius:50%;background:#2a3446}.dots i:nth-child(1){background:#ff6b6b}.dots i:nth-child(2){background:#ffd166}.dots i:nth-child(3){background:#3df5a5}
+.term{font-family:var(--mono);font-size:.78rem;line-height:1.9;color:var(--mut)}
+.term .k{color:var(--v)}.term .s{color:var(--g)}.term .n{color:var(--a)}.term .c{color:var(--dim)}
 
-    #cursor { position: fixed; width: 9px; height: 9px; background: var(--ink); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .15s var(--ease), height .15s var(--ease), background .15s; }
-    #cursor-h, #cursor-v { position: fixed; background: rgba(26,24,20,0.2); pointer-events: none; z-index: 9998; }
-    #cursor-h { height: 1px; width: 28px; top: 0; left: 0; transform: translate(-50%,-50%); }
-    #cursor-v { width: 1px; height: 28px; top: 0; left: 0; transform: translate(-50%,-50%); }
-    body:has(a:hover) #cursor { background: var(--red); width: 5px; height: 5px; }
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);margin-top:4.5rem;overflow:hidden}
+.stat{padding:1.6rem 1.2rem;border-right:1px solid var(--line);text-align:center}
+.stat:last-child{border:none}
+.stat b{display:block;font-family:var(--disp);font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat span{font-family:var(--mono);font-size:.68rem;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:.6rem}
 
-    #progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--red); width: 0%; z-index: 9990; transition: width .08s; }
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:1.1rem 0;position:relative;z-index:1}
+.track{display:flex;gap:2.8rem;width:max-content;animation:scroll 40s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{font-family:var(--mono);font-size:.85rem;color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:2.8rem}
+.track span::after{content:"";width:5px;height:5px;background:var(--g);border-radius:50%}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-    /* ── MASTHEAD ── */
-    .masthead { padding: 0 2.5rem; border-bottom: 3px double var(--ink); }
-    .mast-top { display: flex; align-items: center; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: .6rem; letter-spacing: .07em; color: var(--ink3); }
-    .mast-top .items { display: flex; gap: 2rem; }
-    .mast-center { text-align: center; padding: 1.8rem 0 1.3rem; }
-    .site-name { font-family: var(--serif); font-size: clamp(2.8rem,7vw,5.5rem); font-weight: 900; letter-spacing: -.03em; line-height: 1; text-transform: uppercase; color: var(--ink); }
-    .site-sub { font-family: var(--mono); font-size: .6rem; letter-spacing: .2em; color: var(--ink3); text-transform: uppercase; margin-top: .5rem; }
-    .site-ornament { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .7rem; }
-    .site-ornament-line { height: 1px; background: var(--ink); width: 100px; }
-    .site-ornament-diamond { width: 5px; height: 5px; background: var(--ink); transform: rotate(45deg); }
-    .mast-nav { display: flex; align-items: center; justify-content: center; padding: .65rem 0 .55rem; border-top: 1px solid var(--rule); }
-    .mast-nav a { font-family: var(--mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); text-decoration: none; padding: 0 1.3rem; border-right: 1px solid var(--rule); transition: color .15s; }
-    .mast-nav a:first-child { border-left: 1px solid var(--rule); }
-    .mast-nav a:hover, .mast-nav a.hl { color: var(--red); }
+/* headings */
+.eyebrow{font-family:var(--mono);font-size:.74rem;color:var(--g);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--g)}
+h2.h{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.035em;max-width:820px}
+h2.h em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:640px;margin-top:1rem;font-size:1.05rem}
 
-    /* ── STICKY NAV ── */
-    .sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 800; background: var(--paper); border-bottom: 2px solid var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 46px; transform: translateY(-100%); transition: transform .35s var(--ease); }
-    .sticky.on { transform: translateY(0); }
-    .sticky-logo { font-family: var(--serif); font-weight: 900; font-size: 1rem; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
-    .sticky-links { display: flex; list-style: none; }
-    .sticky-links a { font-family: var(--mono); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); text-decoration: none; padding: 0 1rem; border-left: 1px solid var(--rule); height: 46px; display: flex; align-items: center; transition: color .15s, background .15s; }
-    .sticky-links a:hover { color: var(--ink); background: var(--paper2); }
-    .sticky-links .s-cta { background: var(--ink); color: var(--paper) !important; }
-    .sticky-links .s-cta:hover { background: var(--red) !important; }
+/* devsecops */
+.dso{background:radial-gradient(900px 400px at 85% 0%,rgba(164,107,255,.12),transparent 70%),radial-gradient(800px 400px at 0% 100%,rgba(61,245,165,.08),transparent 70%)}
+.newtag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;background:var(--g);color:#04110b;font-weight:700;padding:.2rem .6rem;border-radius:6px;margin-left:.7rem;vertical-align:middle;animation:glowtag 2.4s ease-in-out infinite}
+@keyframes glowtag{50%{box-shadow:0 0 22px rgba(61,245,165,.7)}}
+.pipe{margin-top:3rem;border:1px solid var(--line2);border-radius:24px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:2rem;position:relative;overflow:hidden}
+.pipe-hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.74rem;color:var(--mut);margin-bottom:2rem;flex-wrap:wrap;gap:.6rem}
+.status{display:flex;align-items:center;gap:.5rem}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--a)}
+.status.ok i{background:var(--g)}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:0;position:relative}
+.stages::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:2px;background:var(--line2)}
+.stages::after{content:"";position:absolute;left:8%;top:27px;height:2px;width:var(--prog,0%);max-width:84%;background:var(--grad);transition:width .8s var(--ease);box-shadow:0 0 14px rgba(61,245,165,.7)}
+.stg{text-align:center;position:relative;z-index:1}
+.node{width:54px;height:54px;margin:0 auto .8rem;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);display:grid;place-items:center;font-size:1.25rem;transition:all .5s var(--ease)}
+.stg.act .node{border-color:var(--a);box-shadow:0 0 0 6px rgba(255,181,74,.12),0 0 30px rgba(255,181,74,.35);transform:scale(1.1)}
+.stg.done .node{border-color:var(--g);background:rgba(61,245,165,.1);box-shadow:0 0 24px rgba(61,245,165,.2)}
+.stg b{display:block;font-size:.88rem}
+.stg small{font-family:var(--mono);font-size:.66rem;color:var(--dim)}
+.stg.done small{color:var(--g)}
+.log{margin-top:2rem;background:#05070b;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;font-family:var(--mono);font-size:.76rem;line-height:1.85;color:var(--mut);height:158px;overflow:hidden}
+.log div{animation:lin .4s var(--ease) both}
+@keyframes lin{from{opacity:0;transform:translateX(-8px)}}
+.log .ok{color:var(--g)}.log .wr{color:var(--a)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.6rem;transition:transform .35s var(--ease),border-color .3s}
+.kpi:hover{transform:translateY(-6px);border-color:var(--line2)}
+.kpi .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05);font-size:1.2rem;margin-bottom:1rem}
+.kpi h3{font-family:var(--disp);font-size:1.15rem;margin-bottom:.45rem;letter-spacing:-.01em}
+.kpi p{color:var(--mut);font-size:.92rem}
+.kpi .tg{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font-family:var(--mono);font-size:.68rem;padding:.25rem .65rem;border:1px solid var(--line2);border-radius:99px;color:var(--mut)}
+.sla{display:flex;gap:1rem;margin-top:1.4rem;flex-wrap:wrap}
+.sla div{flex:1;min-width:200px;border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem;background:var(--panel);display:flex;align-items:center;gap:1rem}
+.sla b{font-family:var(--disp);font-size:2rem;letter-spacing:-.03em;line-height:1}
+.sla span{font-size:.85rem;color:var(--mut);line-height:1.35}
 
-    /* ── HAMBURGER ── */
-    .hbg { display: none; flex-direction: column; gap: 5px; cursor: none; background: none; border: none; padding: 4px; }
-    .hbg span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: all .3s; }
-    .hbg.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .hbg.open span:nth-child(2) { opacity: 0; }
-    .hbg.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-    .mob-overlay { display: none; position: fixed; inset: 0; background: var(--paper); z-index: 700; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
-    .mob-overlay.on { display: flex; }
-    .mob-overlay a { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; color: var(--ink); text-decoration: none; transition: color .15s; }
-    .mob-overlay a:hover { color: var(--red); }
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-top:3rem}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:2rem;position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .3s;transform-style:preserve-3d}
+.proj::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--px,50%) var(--py,0%),rgba(91,140,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.proj:hover{border-color:var(--line2)}.proj:hover::after{opacity:1}
+.proj.big{grid-column:1/-1;background:linear-gradient(135deg,#101a2b,#0f141d 60%);display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem}
+.cat{font-family:var(--mono);font-size:.7rem;color:var(--g);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.proj h3{font-family:var(--disp);font-size:1.6rem;letter-spacing:-.02em;line-height:1.1;margin-bottom:.8rem}
+.proj.big h3{font-size:2.3rem}
+.proj p{color:var(--mut);font-size:.95rem}
+.mini{display:flex;gap:1.6rem;margin:1.3rem 0;padding-top:1.1rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.mini b{font-family:var(--disp);font-size:1.5rem;display:block;line-height:1}
+.mini span{font-family:var(--mono);font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.lnk{display:inline-flex;gap:.4rem;margin-top:1.2rem;font-family:var(--mono);font-size:.76rem;color:var(--g);border-bottom:1px solid currentColor;padding-bottom:2px;transition:gap .25s}
+.lnk:hover{gap:.8rem}
+.clients{align-self:center}
+.cl{display:flex;flex-wrap:wrap;gap:.45rem}
 
-    /* ── FRONT PAGE (3-col broadsheet) ── */
-    .fp { display: grid; grid-template-columns: 1fr 1px 2fr 1px 1fr; padding: 0 2.5rem; border-bottom: 2px solid var(--ink); }
-    .fp-rule { background: var(--rule); }
-    .fp-l { padding: 2.8rem 2rem 2.8rem 0; display: flex; flex-direction: column; gap: 1.2rem; }
-    .fp-c { padding: 2.8rem 2.5rem; display: flex; flex-direction: column; }
-    .fp-r { padding: 2.8rem 0 2.8rem 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+/* timeline */
+.tl{margin-top:3.2rem;position:relative;padding-left:2rem}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--g),var(--b),var(--v),transparent)}
+.job{position:relative;padding:0 0 2.8rem 2rem}
+.job::before{content:"";position:absolute;left:-2.05rem;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--g);box-shadow:0 0 0 5px rgba(61,245,165,.12)}
+.job.now::before{background:var(--g);animation:ping 2s infinite}
+.job .dt{font-family:var(--mono);font-size:.74rem;color:var(--g)}
+.job h3{font-family:var(--disp);font-size:1.45rem;letter-spacing:-.02em;margin:.25rem 0 .1rem}
+.job .rl{color:var(--mut);font-style:italic;margin-bottom:1rem}
+.job ul{list-style:none;display:grid;gap:.55rem;max-width:860px}
+.job li{color:var(--mut);padding-left:1.4rem;position:relative;font-size:.95rem}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--dim)}
+.job li b{color:var(--text);font-weight:500}
 
-    .bl { }
-    .bl-l { font-family: var(--mono); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink4); display: block; margin-bottom: .25rem; }
-    .bl-v { font-family: var(--body); font-size: .9rem; color: var(--ink2); font-style: italic; }
+/* about */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:3.5rem;margin-top:3rem}
+.about p{color:var(--mut);margin-bottom:1.1rem;font-size:1.02rem}
+.about p b{color:var(--text);font-weight:500}
+.quote{border-left:3px solid;border-image:var(--grad) 1;padding:.4rem 0 .4rem 1.5rem;margin:1.8rem 0;font-family:var(--disp);font-size:1.5rem;line-height:1.3;letter-spacing:-.02em}
+.side{display:grid;gap:1rem;align-content:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.4rem}
+.box h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-bottom:.8rem;font-weight:500}
+.box div{font-size:.92rem;color:var(--text);padding:.4rem 0;border-bottom:1px solid var(--line)}
+.box div:last-child{border:none}
+.box small{display:block;color:var(--dim);font-family:var(--mono);font-size:.68rem}
 
-    .l-pull { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 1.1rem 0; }
-    .l-pull p { font-family: var(--serif); font-size: 1.05rem; font-style: italic; line-height: 1.35; color: var(--ink); }
+/* stack */
+.stk{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:1.6rem}
+.sc h3{font-family:var(--disp);font-size:1.1rem;margin-bottom:1rem}
+.sc .pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill{font-size:.84rem;padding:.4rem .85rem;border:1px solid var(--line2);border-radius:99px;color:var(--mut);transition:all .25s var(--ease);cursor:default}
+.pill:hover{color:var(--text);border-color:var(--g);transform:translateY(-3px);background:rgba(61,245,165,.07)}
+.pill.hot{color:var(--text);border-color:rgba(61,245,165,.4);background:rgba(61,245,165,.06)}
 
-    .stats { display: flex; flex-direction: column; margin-top: auto; }
-    .st { display: flex; align-items: baseline; justify-content: space-between; padding: .65rem 0; border-bottom: 1px solid var(--rule); }
-    .st:first-child { border-top: 1px solid var(--rule); }
-    .st-n { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--ink); }
-    .st-l { font-family: var(--mono); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); text-align: right; }
+/* contact */
+.contact{text-align:center;background:radial-gradient(700px 360px at 50% 100%,rgba(91,140,255,.18),transparent 70%)}
+.contact h2{margin:0 auto}
+.contact .sub{margin:1rem auto 0}
+.mail{display:inline-block;margin:2.2rem 0 1.6rem;font-family:var(--disp);font-weight:800;font-size:clamp(1.4rem,4vw,2.8rem);letter-spacing:-.03em;border-bottom:3px solid var(--g);padding-bottom:.3rem;transition:color .2s}
+.mail:hover{color:var(--g)}
+.soc{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.soc a{padding:.8rem 1.3rem;border:1px solid var(--line2);border-radius:14px;font-size:.9rem;transition:all .25s var(--ease);font-family:var(--mono)}
+.soc a:hover{background:var(--text);color:#06080c;transform:translateY(-4px)}
+.ph{font-family:var(--mono);color:var(--mut);font-size:.85rem;margin-top:1.4rem}
+footer{border-top:1px solid var(--line);padding:1.6rem 0;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
 
-    .kicker { font-family: var(--mono); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
-    .kicker::before, .kicker::after { content: '◆'; font-size: .38rem; }
-    .hed { font-family: var(--serif); font-size: clamp(2rem,4.5vw,3.6rem); font-weight: 900; line-height: 1.05; letter-spacing: -.025em; color: var(--ink); margin-bottom: 1.3rem; }
-    .hed em { font-weight: 400; font-style: italic; color: var(--ink2); }
-    .dek { font-family: var(--body); font-size: 1rem; line-height: 1.68; color: var(--ink2); border-top: 1px solid var(--rule); padding-top: 1.1rem; margin-bottom: 1.2rem; }
-    .body-cols { font-family: var(--body); font-size: .92rem; line-height: 1.75; color: var(--ink2); column-count: 2; column-gap: 1.5rem; column-rule: 1px solid var(--rule); }
-    .body-cols p { margin-bottom: .7rem; }
-    .body-cols p:first-child::first-letter { font-family: var(--serif); font-size: 3.4em; font-weight: 900; line-height: .8; float: left; margin-right: .1em; margin-top: .06em; color: var(--ink); }
-    .ctas { display: flex; gap: 0; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
-    .btn { font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: .65rem 1.4rem; border: 1px solid var(--ink); cursor: none; transition: all .2s; }
-    .btn-f { background: var(--ink); color: var(--paper); }
-    .btn-f:hover { background: var(--red); border-color: var(--red); }
-    .btn-o { color: var(--ink); margin-left: -1px; }
-    .btn-o:hover { background: var(--paper2); }
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
-    .r-title { font-family: var(--mono); font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink4); border-bottom: 2px solid var(--ink); padding-bottom: .35rem; margin-bottom: .9rem; }
-    .r-item { padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.1rem; }
-    .r-item:last-child { border-bottom: none; margin-bottom: 0; }
-    .r-cat { font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-bottom: .25rem; }
-    .r-name { font-family: var(--serif); font-size: .92rem; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: .25rem; }
-    .r-desc { font-family: var(--body); font-size: .8rem; color: var(--ink3); line-height: 1.5; }
-
-    /* ── SECTION CHROME ── */
-    .sec { padding: 0 2.5rem; border-bottom: 2px solid var(--ink); }
-    .sec-hd { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
-    .sec-name { font-family: var(--serif); font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .sec-num { font-family: var(--mono); font-size: .56rem; color: var(--ink4); }
-
-    /* ── WORK ── */
-    .feat { background: var(--ink); padding: 2.5rem; margin: 0 -2.5rem; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 2.5rem; }
-    .feat-rule { background: rgba(255,255,255,.1); }
-    .feat-l, .feat-r { display: flex; flex-direction: column; gap: .7rem; }
-    .f-lbl { font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
-    .f-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 900; line-height: 1.1; color: var(--paper); }
-    .f-dek { font-family: var(--body); font-size: .92rem; line-height: 1.68; color: rgba(245,240,232,.65); }
-    .f-stats { display: flex; gap: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.1); }
-    .f-sn { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--paper); display: block; line-height: 1; }
-    .f-sl { font-family: var(--mono); font-size: .54rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(245,240,232,.35); }
-    .f-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
-    .f-tag { font-family: var(--mono); font-size: .56rem; padding: .18rem .55rem; border: 1px solid rgba(255,255,255,.13); color: rgba(245,240,232,.45); letter-spacing: .04em; }
-    .f-link { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--paper); padding-bottom: .1rem; width: fit-content; margin-top: auto; transition: color .15s, border-color .15s; }
-    .f-link:hover { color: var(--paper2); border-color: var(--paper2); }
-
-    .wgrid { display: grid; grid-template-columns: 1fr 1px 1fr; }
-    .w-rule { background: var(--rule); }
-    .wcol { padding: 2.2rem 2rem; }
-    .wcol:first-child { padding-left: 0; }
-    .wcol:last-child { padding-right: 0; }
-    .pc { padding: 1.6rem 0; border-bottom: 1px solid var(--rule); }
-    .pc:last-child { border-bottom: none; }
-    .pc-cat { font-family: var(--mono); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: .3rem; }
-    .pc-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: .5rem; }
-    .pc-dek { font-family: var(--body); font-size: .86rem; line-height: 1.62; color: var(--ink2); margin-bottom: .8rem; }
-    .pc-stats { display: flex; gap: 1.3rem; padding-top: .7rem; border-top: 1px solid var(--rule2); margin-bottom: .7rem; }
-    .ps-n { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--ink); display: block; line-height: 1; }
-    .ps-l { font-family: var(--mono); font-size: .52rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink4); }
-    .pc-tags { display: flex; flex-wrap: wrap; gap: .28rem; }
-    .pc-tag { font-family: var(--mono); font-size: .56rem; padding: .18rem .55rem; border: 1px solid var(--rule); color: var(--ink3); letter-spacing: .04em; }
-    .pc-link { display: inline-flex; align-items: center; gap: .35rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); text-decoration: none; border-bottom: 1px solid var(--red); padding-bottom: .1rem; width: fit-content; margin-top: .6rem; transition: color .15s, border-color .15s; }
-    .pc-link:hover { color: var(--red2); border-color: var(--red2); }
-
-    /* ── ABOUT ── */
-    .about-grid { display: grid; grid-template-columns: 2fr 1px 1fr; padding: 2.8rem 0; }
-    .about-rule { background: var(--rule); }
-    .about-main { padding-right: 3rem; }
-    .about-aside { padding-left: 2.5rem; }
-    .about-hed { font-family: var(--serif); font-size: clamp(1.6rem,3vw,2.7rem); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 1.3rem; }
-    .about-p { font-family: var(--body); font-size: .94rem; line-height: 1.78; color: var(--ink2); column-count: 2; column-gap: 2rem; column-rule: 1px solid var(--rule); margin-bottom: 1rem; }
-    .about-p.single { column-count: 1; }
-    .pq { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: 1.3rem 0; margin: 1.8rem 0; }
-    .pq-text { font-family: var(--serif); font-size: 1.25rem; font-style: italic; line-height: 1.4; color: var(--ink); }
-    .pq-src { font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink4); margin-top: .7rem; }
-    .sb { margin-bottom: 1.8rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--rule); }
-    .sb:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .sb-l { font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink4); border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin-bottom: .7rem; }
-    .sb-v { font-family: var(--body); font-size: .86rem; color: var(--ink2); line-height: 1.58; }
-    .sb-v a { color: var(--red); text-decoration: none; }
-    .sb-v a:hover { text-decoration: underline; }
-    .cert { display: flex; flex-direction: column; padding: .5rem 0; border-bottom: 1px solid var(--rule2); }
-    .cert:last-child { border-bottom: none; }
-    .cert-n { font-family: var(--body); font-size: .82rem; color: var(--ink); font-weight: 500; }
-    .cert-o { font-family: var(--mono); font-size: .54rem; letter-spacing: .08em; color: var(--ink4); }
-
-    /* ── EXPERIENCE ── */
-    .exp-item { display: grid; grid-template-columns: 190px 1fr; border-bottom: 1px solid var(--rule); }
-    .exp-item:last-child { border-bottom: none; }
-    .exp-meta { padding: 1.8rem 1.8rem 1.8rem 0; border-right: 1px solid var(--rule); }
-    .exp-date { font-family: var(--mono); font-size: .58rem; letter-spacing: .07em; color: var(--ink4); margin-bottom: .4rem; }
-    .exp-co { font-family: var(--serif); font-size: .95rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
-    .exp-role { font-family: var(--body); font-size: .78rem; color: var(--ink3); font-style: italic; margin-top: .25rem; }
-    .exp-body { padding: 1.8rem 0 1.8rem 2.2rem; }
-    .exp-body ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
-    .exp-body li { font-family: var(--body); font-size: .87rem; color: var(--ink2); line-height: 1.58; display: flex; gap: .7rem; }
-    .exp-body li::before { content: '—'; color: var(--ink4); flex-shrink: 0; }
-
-    /* ── STACK ── */
-    .stack-cols { display: grid; grid-template-columns: repeat(3,1fr); }
-    .scol { padding: 2rem 2rem 2rem 0; border-right: 1px solid var(--rule); }
-    .scol:last-child { border-right: none; padding-right: 0; }
-    .scol:nth-child(2), .scol:nth-child(3) { padding-left: 2rem; }
-    .scol-t { font-family: var(--mono); font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink4); border-bottom: 2px solid var(--ink); padding-bottom: .35rem; margin-bottom: .9rem; }
-    .scol-t.mt { margin-top: 1.5rem; }
-    .si { display: flex; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--rule2); font-family: var(--body); font-size: .86rem; color: var(--ink2); }
-    .si:last-child { border-bottom: none; }
-    .si .dot { width: 5px; height: 5px; background: var(--red); border-radius: 50%; flex-shrink: 0; }
-
-    /* ── CONTACT ── */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1px 1fr; }
-    .contact-rule { background: var(--rule); }
-    .contact-l { padding: 2.8rem 3rem 2.8rem 0; }
-    .contact-r { padding: 2.8rem 0 2.8rem 3rem; }
-    .contact-hed { font-family: var(--serif); font-size: clamp(1.8rem,3.5vw,3.2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.025em; margin-bottom: 1rem; }
-    .contact-hed em { font-style: italic; font-weight: 400; }
-    .contact-dek { font-family: var(--body); font-size: .94rem; line-height: 1.7; color: var(--ink2); margin-bottom: 1.8rem; }
-    .email-lnk { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: .25rem; display: inline-block; transition: color .15s, border-color .15s; }
-    .email-lnk:hover { color: var(--red); border-color: var(--red); }
-    .avail { display: flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-top: 1.1rem; }
-    .avail-dot { width: 6px; height: 6px; background: #2e7d32; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
-    .ctable { display: flex; flex-direction: column; }
-    .ct { display: grid; grid-template-columns: 90px 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; cursor: none; transition: background .15s; }
-    .ct:first-child { border-top: 2px solid var(--ink); }
-    .ct:last-child { border-bottom: 2px solid var(--ink); }
-    .ct:hover { background: var(--paper2); margin: 0 -.8rem; padding: 1rem .8rem; }
-    .ct-k { font-family: var(--mono); font-size: .56rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink4); }
-    .ct-v { font-family: var(--body); font-size: .88rem; color: var(--ink2); }
-    .ct-a { font-family: var(--mono); font-size: .7rem; color: var(--ink4); transition: color .15s, transform .2s; }
-    .ct:hover .ct-a { color: var(--red); transform: translate(3px,-3px); }
-
-    /* ── FOOTER ── */
-    footer { padding: .9rem 2.5rem; display: flex; align-items: center; justify-content: space-between; border-top: 3px double var(--ink); }
-    .ft-l { font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; color: var(--ink4); }
-    .ft-c { font-family: var(--serif); font-size: .9rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
-    .ft-r { font-family: var(--mono); font-size: .56rem; letter-spacing: .1em; color: var(--ink4); text-align: right; }
-
-    /* ── REVEAL ── */
-    .rv { opacity: 0; transform: translateY(18px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
-    .rv.on { opacity: 1; transform: none; }
-    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; }
-
-    /* ── RESPONSIVE ── */
-    @media(max-width:960px) {
-      .masthead { padding: 0 1.5rem; }
-      .mast-nav, .sticky-links { display: none; }
-      .hbg { display: flex; }
-      .fp { grid-template-columns: 1fr; padding: 0 1.5rem; }
-      .fp-rule { display: none; }
-      .fp-l { padding: 2rem 0; border-bottom: 1px solid var(--rule); }
-      .fp-c { padding: 2rem 0; border-bottom: 1px solid var(--rule); }
-      .fp-r { padding: 2rem 0; }
-      .body-cols { column-count: 1; }
-      .sec { padding: 0 1.5rem; }
-      .feat { grid-template-columns: 1fr; margin: 0 -1.5rem; }
-      .feat-rule { display: none; }
-      .wgrid { grid-template-columns: 1fr; }
-      .w-rule { display: none; }
-      .wcol { padding: 1.8rem 0; }
-      .about-grid { grid-template-columns: 1fr; padding: 2rem 0; }
-      .about-rule { display: none; }
-      .about-main { padding-right: 0; }
-      .about-aside { padding-left: 0; padding-top: 2rem; border-top: 1px solid var(--rule); }
-      .about-p { column-count: 1; }
-      .exp-item { grid-template-columns: 1fr; }
-      .exp-meta { padding: 1.5rem 0 .4rem; border-right: none; }
-      .exp-body { padding: .5rem 0 1.5rem; }
-      .stack-cols { grid-template-columns: 1fr 1fr; }
-      .scol:nth-child(2) { border-right: 1px solid var(--rule); }
-      .scol:nth-child(3) { border-right: none; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .contact-rule { display: none; }
-      .contact-l { padding: 2.2rem 0; border-bottom: 1px solid var(--rule); }
-      .contact-r { padding: 2.2rem 0; }
-      footer { flex-direction: column; gap: .4rem; text-align: center; padding: 1rem 1.5rem; }
-      .sticky { padding: 0 1.5rem; }
-      body { cursor: auto; }
-      #cursor, #cursor-h, #cursor-v { display: none; }
-    }
-    @media(max-width:600px) {
-      .site-name { font-size: 2.4rem; }
-      .stack-cols { grid-template-columns: 1fr; }
-      .scol { border-right: none !important; padding-left: 0 !important; }
-    }
-  </style>
+@media(max-width:900px){
+  section{padding:80px 0}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:rgba(6,8,12,.96);backdrop-filter:blur(16px);padding:1rem;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}.links a{display:block;font-size:1rem}
+  .burger{display:block}
+  .hero-grid,.about,.proj.big{grid-template-columns:1fr}
+  .card-float{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}
+  .work-grid,.stk,.kpis{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(3,1fr);row-gap:1.6rem}.stages::before,.stages::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div id="bar"></div><div class="grid-bg"></div><div id="glow"></div>
 
-<div id="progress"></div>
-<div id="cursor"></div>
-<div id="cursor-h"></div>
-<div id="cursor-v"></div>
-
-<!-- STICKY -->
-<nav class="sticky" id="sticky">
-  <a href="#" class="sticky-logo">Ochieng</a>
-  <ul class="sticky-links">
+<nav id="nav"><div class="wrap nav-in">
+  <a href="#top" class="logo"><i>GO</i>George Ochieng</a>
+  <ul class="links" id="links">
+    <li><a href="#devsecops">DevSecOps</a></li>
     <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#about">Profile</a></li>
-    <li><a href="#exp">Experience</a></li>
     <li><a href="#stack">Stack</a></li>
-    <li><a href="#contact" class="s-cta">Contact</a></li>
+    <li><a href="#contact" class="cta">Let's talk</a></li>
   </ul>
-  <button class="hbg" id="hbg2" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+</div></nav>
 
-<!-- MOBILE MENU -->
-<div class="mob-overlay" id="mobMenu">
-  <a href="#work" class="ml">Work</a>
-  <a href="#about" class="ml">Profile</a>
-  <a href="#exp" class="ml">Experience</a>
-  <a href="#stack" class="ml">Stack</a>
-  <a href="#contact" class="ml">Contact</a>
-</div>
-
-<!-- MASTHEAD -->
-<header class="masthead">
-  <div class="mast-top">
-    <div class="items">
-      <span>Full Stack Engineer</span>
-      <span>Nairobi, Kenya</span>
-      <span>5+ Years in Production</span>
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="badge"><i class="pulse"></i>Open to roles and contracts · Nairobi, Kenya · UTC+3</span>
+      <h1 class="name">George<span class="l2">Ochieng.</span></h1>
+      <div class="role"><span class="pre">&gt;</span><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead">I build and <b>secure</b> production platforms for banks, fintechs and enterprises across <b>Kenya, Tanzania, Zambia, Zimbabwe and Burundi</b>. Live systems under real load, now with security built into every pipeline.</p>
+      <div class="btns">
+        <a href="#devsecops" class="btn p">See my DevSecOps work &darr;</a>
+        <a href="#work" class="btn g">Selected projects</a>
+        <a href="https://linkedin.com/in/george-ochieng-a3b9b1193" target="_blank" rel="noopener" class="btn g">LinkedIn &nearr;</a>
+      </div>
     </div>
-    <div class="items">
-      <span>31+ Enterprise Deployments</span>
-      <span>ochi.george97@gmail.com</span>
-      <button class="hbg" id="hbg1" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-  <div class="mast-center">
-    <h1 class="site-name">George Ochieng</h1>
-    <p class="site-sub">Software Engineer &nbsp;·&nbsp; Systems Builder &nbsp;·&nbsp; Nairobi, Kenya</p>
-    <div class="site-ornament">
-      <div class="site-ornament-line"></div>
-      <div class="site-ornament-diamond"></div>
-      <div class="site-ornament-line"></div>
-    </div>
-  </div>
-  <nav class="mast-nav">
-    <a href="#work">Selected Work</a>
-    <a href="#about">Profile</a>
-    <a href="#exp">Experience</a>
-    <a href="#stack">Stack &amp; Tools</a>
-    <a href="#contact" class="hl">Say Hello →</a>
-  </nav>
-</header>
-
-<!-- FRONT PAGE -->
-<div class="fp" id="hero">
-  <div class="fp-l">
-    <div class="bl"><span class="bl-l">Currently at</span><span class="bl-v">Riana Infotech</span></div>
-    <div class="bl"><span class="bl-l">Concurrent role</span><span class="bl-v">Smartpay Network</span></div>
-    <div class="bl"><span class="bl-l">Co-founder</span><span class="bl-v">Ujuzi Digital Creations</span></div>
-    <div class="l-pull"><p>"Systems that hold up when they're supposed to — at scale, without drama."</p></div>
-    <div class="stats">
-      <div class="st"><span class="st-n">31+</span><span class="st-l">Client deployments</span></div>
-      <div class="st"><span class="st-n">5</span><span class="st-l">African countries</span></div>
-      <div class="st"><span class="st-n">50K+</span><span class="st-l">Active users</span></div>
-      <div class="st"><span class="st-n">20K+</span><span class="st-l">Events / minute</span></div>
-      <div class="st"><span class="st-n">93+</span><span class="st-l">PM2 processes</span></div>
+    <div class="card-float">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="term">
+        <div><span class="c"># whoami</span></div>
+        <div><span class="k">engineer</span> = {</div>
+        <div>&nbsp;&nbsp;name: <span class="s">"George Ochieng"</span>,</div>
+        <div>&nbsp;&nbsp;role: <span class="s">"Full Stack + DevSecOps"</span>,</div>
+        <div>&nbsp;&nbsp;years: <span class="n">5</span>,</div>
+        <div>&nbsp;&nbsp;deployments: <span class="n">31</span>,</div>
+        <div>&nbsp;&nbsp;uptime: <span class="s">"99.9%"</span>,</div>
+        <div>&nbsp;&nbsp;scans: <span class="s">["SAST","SCA"]</span>,</div>
+        <div>&nbsp;&nbsp;ships: <span class="k">true</span></div>
+        <div>}</div>
+      </div>
     </div>
   </div>
 
-  <div class="fp-rule"></div>
+  <div class="stats rv">
+    <div class="stat"><b data-n="31" data-s="+">0</b><span>Client deployments</span></div>
+    <div class="stat"><b data-n="5">0</b><span>African countries</span></div>
+    <div class="stat"><b data-n="50" data-s="K+">0</b><span>Active users</span></div>
+    <div class="stat"><b data-n="20" data-s="K+">0</b><span>Events per minute</span></div>
+    <div class="stat"><b data-n="93" data-s="+">0</b><span>PM2 processes</span></div>
+  </div>
+</div></header>
 
-  <div class="fp-c">
-    <div class="kicker">Full Stack Engineer</div>
-    <h2 class="hed">Building the infrastructure<br>that moves <em>Africa forward.</em></h2>
-    <p class="dek">Production platforms for banks, fintechs, and enterprises across Kenya, Tanzania, Zambia, Zimbabwe, and Burundi. Not proof-of-concepts — live systems under real load, real users, real consequences.</p>
-    <div class="body-cols">
-      <p>Five years of engineering have taught me that the gap between a prototype and a production system is where most engineers give up. I've made that gap my specialty — deploying multi-tenant Laravel backends across 31+ African financial institutions, maintaining 93+ concurrent PM2 processes, and keeping uptime at 99.9% while still shipping features.</p>
-      <p>At Smartpay Network, I engineer Go microservices — auth, wallets, transactions, adapters — serving 50,000+ users through Kafka-driven pipelines processing 20,000+ events per minute at sub-second latency. JWT middleware, gRPC, 95% test coverage, containerised deployments on Docker and GitLab CI.</p>
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main>
+<!-- DEVSECOPS -->
+<section class="dso" id="devsecops"><div class="wrap">
+  <div class="eyebrow rv">01 · New role</div>
+  <h2 class="h rv">DevSecOps Engineer, <em>shipping security into every release.</em><span class="newtag">NEW</span></h2>
+  <p class="sub rv d1">Since October 2026 I have been taking on the DevSecOps docket at Riana Infotech (Marezi): moving client delivery from manual deploys to version controlled, scanned and repeatable pipelines, while leading the ISMS work for a SOC 2 Type II engagement.</p>
+
+  <div class="pipe rv">
+    <div class="pipe-hd"><span>&#9656; pipeline: main · baseline security stages</span><span class="status" id="pstatus"><i></i><span id="ptxt">running</span></span></div>
+    <div class="stages" id="stages">
+      <div class="stg"><div class="node">&#9998;</div><b>Commit</b><small>git push</small></div>
+      <div class="stg"><div class="node">&#128269;</div><b>SAST</b><small>code scan</small></div>
+      <div class="stg"><div class="node">&#128230;</div><b>Dependencies</b><small>SCA scan</small></div>
+      <div class="stg"><div class="node">&#9881;</div><b>Build</b><small>docker image</small></div>
+      <div class="stg"><div class="node">&#10003;</div><b>Test</b><small>unit and API</small></div>
+      <div class="stg"><div class="node">&#128640;</div><b>Deploy</b><small>to server</small></div>
     </div>
-    <div class="ctas">
-      <a href="#work" class="btn btn-f">View Selected Work</a>
-      <a href="assets/George_Ochieng_CV.pdf" target="_blank" class="btn btn-o">Download CV ↓</a>
-    </div>
+    <div class="log" id="log"></div>
   </div>
 
-  <div class="fp-rule"></div>
-
-  <div class="fp-r">
-    <div class="r-title">Featured Projects</div>
-    <div class="r-item">
-      <div class="r-cat">Enterprise CX</div>
-      <div class="r-name">Q-SYS Customer Experience Platform</div>
-      <div class="r-desc">31+ bank deployments across 5 countries. Queue management, NPS/CSAT, LDAP auth, self-service kiosks.</div>
-    </div>
-    <div class="r-item">
-      <div class="r-cat">Fintech · Blockchain</div>
-      <div class="r-name">Smartpay Network</div>
-      <div class="r-desc">10+ Go microservices. 50,000+ users. 20,000+ events/min via Kafka pipelines.</div>
-    </div>
-    <div class="r-item">
-      <div class="r-cat">Nightlife · Booking</div>
-      <div class="r-name">NEAT Deals™ — Hype Engine</div>
-      <div class="r-desc">VIP nightclub booking platform. React/Vite + FastAPI. Stripe. AWS EC2.</div>
-    </div>
-    <div class="r-item">
-      <div class="r-cat">E-Procurement</div>
-      <div class="r-name">TenderSoko Platform</div>
-      <div class="r-desc">1,200+ users in 6 months. DPO payments. Zero security incidents post-launch.</div>
-    </div>
+  <div class="kpis">
+    <div class="kpi rv"><div class="ic">&#9889;</div><h3>Pipeline delivery</h3><p>Replaced manual, untracked client deployments with GitLab version control. Every product except the legacy QMS now follows one baseline pipeline.</p><div class="tg"><span class="chip">GitLab CI/CD</span><span class="chip">Docker</span><span class="chip">Git workflow</span></div></div>
+    <div class="kpi rv d1"><div class="ic">&#128737;</div><h3>Security in the SDLC</h3><p>SAST and dependency scanning wired into pipelines so findings surface at commit time instead of in an audit.</p><div class="tg"><span class="chip">SAST</span><span class="chip">SCA</span><span class="chip">Secrets hygiene</span></div></div>
+    <div class="kpi rv d2"><div class="ic">&#128295;</div><h3>Vulnerability management</h3><p>Triage and fix cycle for scanner findings, including remediation of static analysis and dependency issues for an enterprise bank deployment.</p><div class="tg"><span class="chip">Remediation</span><span class="chip">Triage</span><span class="chip">Hardening</span></div></div>
+    <div class="kpi rv"><div class="ic">&#128220;</div><h3>ISMS and SOC 2 lead</h3><p>ISMS Implementation Lead for a SOC 2 Type II engagement. Wrote 20+ security policies and the system description covering eight products.</p><div class="tg"><span class="chip">SOC 2 Type II</span><span class="chip">Policies</span><span class="chip">Risk</span></div></div>
+    <div class="kpi rv d1"><div class="ic">&#128225;</div><h3>Monitoring</h3><p>Prometheus and Grafana on the multi-tenant hosting server, with alerting routed straight to engineering.</p><div class="tg"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alerting</span></div></div>
+    <div class="kpi rv d2"><div class="ic">&#127959;</div><h3>Infrastructure as code</h3><p>Driving provisioning from code and containers, and sharing the playbook through team training sessions.</p><div class="tg"><span class="chip">IaC</span><span class="chip">Containers</span><span class="chip">Knowledge sharing</span></div></div>
   </div>
-</div>
+
+  <div class="sla rv">
+    <div><b data-n="7" data-s="d">0</b><span>Target to fix<br>critical findings</span></div>
+    <div><b data-n="30" data-s="d">0</b><span>Target to fix<br>high severity findings</span></div>
+    <div><b data-n="100" data-s="%">0</b><span>Priority repositories<br>scanned (goal)</span></div>
+  </div>
+</div></section>
 
 <!-- WORK -->
-<div class="sec" id="work">
-  <div class="sec-hd"><span class="sec-name">Selected Work</span><span class="sec-num">§ 01</span></div>
-  <div class="feat">
-    <div class="feat-l">
-      <span class="f-lbl">Lead Developer · Enterprise CX · 2024 — Present</span>
-      <h3 class="f-title">Q-SYS Customer Experience Platform</h3>
-      <p class="f-dek">Multi-tenant CX platform deployed across 31+ African financial institutions — Zanaco Bank, GTBank, NMB Bank Tanzania, Qatar Airways, Lions SightFirst Eye Hospital, Eximbank, Bancobu and more. Built queue management, NPS/CSAT/CES feedback systems, LDAP auth, social media inboxes (Meta Graph API, Twitter/X API), self-check-in kiosks with QR scanning, Africa's Talking SMS integrations, and real-time analytics. Managing 93+ concurrent PM2 processes across Kenya, Tanzania, Zambia, Zimbabwe, and Burundi.</p>
-      <div class="f-stats">
-        <div><span class="f-sn">31+</span><span class="f-sl">Clients</span></div>
-        <div><span class="f-sn">5</span><span class="f-sl">Countries</span></div>
-        <div><span class="f-sn">99.9%</span><span class="f-sl">Uptime</span></div>
-        <div><span class="f-sn">93+</span><span class="f-sl">Processes</span></div>
-      </div>
-    </div>
-    <div class="feat-rule"></div>
-    <div class="feat-r">
-      <div class="f-tags">
-        <span class="f-tag">Laravel / PHP</span><span class="f-tag">React</span><span class="f-tag">Next.js</span>
-        <span class="f-tag">.NET 6 / C#</span><span class="f-tag">MySQL</span><span class="f-tag">AWS EC2</span>
-        <span class="f-tag">Pusher</span><span class="f-tag">PM2</span><span class="f-tag">Apache</span>
-        <span class="f-tag">LDAP</span><span class="f-tag">Africa's Talking</span><span class="f-tag">GitLab CI</span>
-        <span class="f-tag">Let's Encrypt</span><span class="f-tag">Meta Graph API</span><span class="f-tag">Twitter/X API</span>
-        <span class="f-tag">Pusher WebSockets</span><span class="f-tag">Laravel Passport</span>
-      </div>
-      <a href="https://riana.co" target="_blank" rel="noopener" class="f-link">Visit Riana Infotech ↗</a>
-    </div>
-  </div>
+<section id="work"><div class="wrap">
+  <div class="eyebrow rv">02 · Selected work</div>
+  <h2 class="h rv">Production systems, <em>not prototypes.</em></h2>
 
-  <div class="wgrid">
-    <div class="wcol">
-      <div class="pc rv">
-        <div class="pc-cat">Fintech · Blockchain · 2024 — Present</div>
-        <h3 class="pc-title">Smartpay Network</h3>
-        <p class="pc-dek">10+ Go microservices — auth, wallets, transactions, adapters — powering blockchain-based financial operations for 50,000+ users. Kafka pipelines at sub-second latency. JWT auth reduced security incidents by 90%. 95% test coverage. Code duplication down 40%.</p>
-        <div class="pc-stats">
-          <div><span class="ps-n">50K+</span><span class="ps-l">Users</span></div>
-          <div><span class="ps-n">20K+</span><span class="ps-l">Events/min</span></div>
-          <div><span class="ps-n">95%</span><span class="ps-l">Test cover</span></div>
+  <div class="work-grid">
+    <article class="proj big rv">
+      <div>
+        <div class="cat">Lead Developer · Enterprise CX · 2024 to Present</div>
+        <h3>Q-SYS Customer Experience Platform</h3>
+        <p>Multi-tenant CX platform deployed across 31+ African financial institutions and enterprises. Queue management, NPS, CSAT and CES feedback, LDAP auth, social media inboxes (Meta Graph API, X API), self check-in kiosks with QR scanning, Africa's Talking SMS and real-time analytics. Running 93+ concurrent PM2 processes across five countries.</p>
+        <div class="mini"><div><b>31+</b><span>Clients</span></div><div><b>5</b><span>Countries</span></div><div><b>99.9%</b><span>Uptime</span></div><div><b>93+</b><span>Processes</span></div></div>
+        <a href="https://riana.co" target="_blank" rel="noopener" class="lnk">Visit Riana Infotech &nearr;</a>
+      </div>
+      <div class="clients">
+        <div class="cat">Stack</div>
+        <div class="cl">
+          <span class="chip">Laravel / PHP</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">.NET 6 / C#</span><span class="chip">MySQL</span><span class="chip">AWS EC2</span><span class="chip">Pusher</span><span class="chip">PM2</span><span class="chip">Apache</span><span class="chip">LDAP</span><span class="chip">Africa's Talking</span><span class="chip">GitLab CI</span><span class="chip">Let's Encrypt</span><span class="chip">Meta Graph API</span><span class="chip">Laravel Passport</span>
         </div>
-        <div class="pc-tags"><span class="pc-tag">Go</span><span class="pc-tag">Kafka</span><span class="pc-tag">Docker</span><span class="pc-tag">PostgreSQL</span><span class="pc-tag">JWT</span><span class="pc-tag">gRPC</span><span class="pc-tag">GitLab CI</span></div>
-        <a href="https://github.com/georgeodhiambo12" target="_blank" rel="noopener" class="pc-link">GitHub ↗</a>
+        <div class="cat" style="margin-top:1.4rem">Trusted by</div>
+        <div class="cl"><span class="chip">Zanaco Bank</span><span class="chip">GTBank</span><span class="chip">NMB Bank Tanzania</span><span class="chip">Qatar Airways</span><span class="chip">Lions SightFirst Eye Hospital</span><span class="chip">Eximbank</span><span class="chip">Bancobu</span></div>
       </div>
-      <div class="pc rv d1">
-        <div class="pc-cat">E-Procurement · 2023 — 2024</div>
-        <h3 class="pc-title">TenderSoko Platform</h3>
-        <p class="pc-dek">End-to-end procurement marketplace — 1,200+ active users within 6 months. 8+ REST APIs including DPO payment integration and affiliate commission tracking. Database schema optimisation cut query time by 50%. Zero security incidents post-launch.</p>
-        <div class="pc-tags"><span class="pc-tag">Laravel</span><span class="pc-tag">React</span><span class="pc-tag">MySQL</span><span class="pc-tag">DPO Payments</span><span class="pc-tag">Redis</span></div>
-      </div>
-    </div>
-    <div class="w-rule"></div>
-    <div class="wcol">
-      <div class="pc rv">
-        <div class="pc-cat">Nightlife · Booking Platform · 2025</div>
-        <h3 class="pc-title">NEAT Deals™ — Hype Engine</h3>
-        <p class="pc-dek">Full-stack VIP nightclub booking platform with promoter dashboards, admin panels, and Stripe payment integration. React/Vite frontend, FastAPI backend. AWS EC2 with Nginx, GitHub Actions CI/CD. Designed and built from zero to deployment.</p>
-        <div class="pc-tags"><span class="pc-tag">React / Vite</span><span class="pc-tag">FastAPI</span><span class="pc-tag">Stripe</span><span class="pc-tag">AWS EC2</span><span class="pc-tag">Nginx</span><span class="pc-tag">GitHub Actions</span></div>
-      </div>
-      <div class="pc rv d1">
-        <div class="pc-cat">Web Development · Co-Founder · 2024 — Present</div>
-        <h3 class="pc-title">Ujuzi Digital Creations</h3>
-        <p class="pc-dek">Digital agency delivering 15+ production websites, 10+ custom CMS systems, M-Pesa gateway integrations handling KES 3M+ monthly. 5+ e-commerce projects increasing client revenue by 35%. 3+ sites on Google page 1. 99.9% uptime across 12+ maintained sites.</p>
-        <div class="pc-tags"><span class="pc-tag">React</span><span class="pc-tag">Vue.js</span><span class="pc-tag">Laravel</span><span class="pc-tag">WordPress</span><span class="pc-tag">M-Pesa API</span></div>
-        <a href="https://www.ujuzicreations.co.ke/" target="_blank" rel="noopener" class="pc-link">ujuzicreations.co.ke ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
+    </article>
 
-<!-- ABOUT -->
-<div class="sec" id="about">
-  <div class="sec-hd"><span class="sec-name">Profile</span><span class="sec-num">§ 02</span></div>
-  <div class="about-grid">
-    <div class="about-main rv">
-      <h2 class="about-hed">Five years in the trenches of African fintech and enterprise software.</h2>
-      <p class="about-p">My work sits at the intersection of backend reliability and frontend craft. I don't just ship features — I manage the infrastructure they live on. Right now that means 93+ concurrent PM2 processes, multi-tenant Apache configurations, SSL setups across 31 deployments, and GitLab CI pipelines that cut release cycles from 5 days to under 48 hours.</p>
-      <p class="about-p single">Before Riana Infotech, I built payment channels for microfinance partners at The Risk Protocol — Faulu, Zanibu, Asante — enabling automated loan processing for 15,000+ borrowers. Before that: data visualisation at Frontline Research, then full-stack lead at TenderSoko. The through-line has always been the same: systems that work when they're supposed to, at scale, without drama.</p>
-      <div class="pq">
-        <p class="pq-text">"The gap between a prototype and a production system is where most engineers give up. I've made that gap my specialty."</p>
-        <p class="pq-src">— On engineering philosophy</p>
-      </div>
-      <p class="about-p">At Smartpay, I work with a team building Go microservices for blockchain-based financial operations — Kafka pipelines, JWT middleware, gRPC, 95% test coverage. When I'm not debugging a CORS misconfiguration at midnight, I run Ujuzi Digital Creations — helping Kenyan businesses get serious about their online presence. M-Pesa integrations, WooCommerce, the works.</p>
-      <p class="about-p single">Currently exploring AppSec and DevSecOps, holding Cisco certifications in Ethical Hacking and Cyber Threat Management, working toward AWS AI/ML qualifications after completing Udacity's AWS AI Practitioner Challenge program.</p>
-    </div>
-    <div class="about-rule"></div>
-    <div class="about-aside rv d1">
-      <div class="sb">
-        <div class="sb-l">Current Positions</div>
-        <div class="sb-v">CX Portals System Lead<br><em style="color:var(--ink3)">Riana Infotech, Dec 2024 —</em><br><br>Software Engineer<br><em style="color:var(--ink3)">Smartpay Network, Oct 2024 —</em><br><br>Co-Founder &amp; Lead Developer<br><em style="color:var(--ink3)">Ujuzi Digital Creations, Mar 2024 —</em></div>
-      </div>
-      <div class="sb">
-        <div class="sb-l">Education</div>
-        <div class="sb-v">BSc Information Science<br>Kenyatta University, 2017–2021<br><em style="color:var(--ink4);font-size:.82rem">Second Class Upper Division</em><br><br>Diploma in ICT<br>Institute of Advanced Technology</div>
-      </div>
-      <div class="sb">
-        <div class="sb-l">Certifications</div>
-        <div class="cert"><span class="cert-n">API Security Fundamentals</span><span class="cert-o">APIsec University · 2025</span></div>
-        <div class="cert"><span class="cert-n">Ethical Hacker</span><span class="cert-o">Cisco · 2025</span></div>
-        <div class="cert"><span class="cert-n">JavaScript Essentials 1</span><span class="cert-o">Cisco · 2025</span></div>
-        <div class="cert"><span class="cert-n">Cyber Threat Management</span><span class="cert-o">Cisco · 2024</span></div>
-      </div>
-      <div class="sb">
-        <div class="sb-l">Location</div>
-        <div class="sb-v">Nairobi, Kenya 🇰🇪<br><em style="color:var(--ink4);font-size:.82rem">EAT · UTC +3</em></div>
-      </div>
-      <div class="sb">
-        <div class="sb-l">Languages</div>
-        <div class="sb-v">English (Professional)<br>Swahili (Native)</div>
-      </div>
-      <div class="sb">
-        <div class="sb-l">Contact</div>
-        <div class="sb-v"><a href="mailto:ochi.george97@gmail.com">ochi.george97@gmail.com</a><br><a href="tel:+254745058878" style="color:var(--ink3)">+254 745 058 878</a></div>
-      </div>
-    </div>
+    <article class="proj rv">
+      <div class="cat">Fintech · Blockchain · 2024 to Present</div>
+      <h3>Smartpay Network</h3>
+      <p>10+ Go microservices (auth, wallets, transactions, adapters) powering blockchain based financial operations for 50,000+ users. Kafka pipelines at sub-second latency. JWT auth cut security incidents by 90%.</p>
+      <div class="mini"><div><b>50K+</b><span>Users</span></div><div><b>20K+</b><span>Events/min</span></div><div><b>95%</b><span>Test cover</span></div></div>
+      <div class="tags"><span class="chip">Go</span><span class="chip">Kafka</span><span class="chip">Docker</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span><span class="chip">gRPC</span></div>
+      <a href="https://github.com/georgeodhiambo12" target="_blank" rel="noopener" class="lnk">GitHub &nearr;</a>
+    </article>
+
+    <article class="proj rv d1">
+      <div class="cat">Nightlife · Booking Platform · 2025</div>
+      <h3>NEAT Deals: Hype Engine</h3>
+      <p>Full stack VIP nightclub booking platform with promoter dashboards, admin panels and Stripe payments. React and Vite frontend, FastAPI backend, AWS EC2 with Nginx and GitHub Actions CI/CD. Designed and built from zero to deployment.</p>
+      <div class="tags"><span class="chip">React / Vite</span><span class="chip">FastAPI</span><span class="chip">Stripe</span><span class="chip">AWS EC2</span><span class="chip">Nginx</span><span class="chip">GitHub Actions</span></div>
+    </article>
+
+    <article class="proj rv">
+      <div class="cat">E-Procurement · 2023 to 2024</div>
+      <h3>TenderSoko Platform</h3>
+      <p>End to end procurement marketplace with 1,200+ active users inside six months. 8+ REST APIs including DPO payments and affiliate commission tracking. Schema tuning cut query time by 50% with zero security incidents after launch.</p>
+      <div class="tags"><span class="chip">Laravel</span><span class="chip">React</span><span class="chip">MySQL</span><span class="chip">DPO Payments</span><span class="chip">Redis</span></div>
+    </article>
+
+    <article class="proj rv d1">
+      <div class="cat">Web Agency · Co-Founder · 2024 to Present</div>
+      <h3>Ujuzi Digital Creations</h3>
+      <p>Digital agency delivering 15+ production websites, 10+ custom CMS systems and M-Pesa integrations handling KES 3M+ monthly. E-commerce builds that lifted client revenue by 35%, with 99.9% uptime across 12+ maintained sites.</p>
+      <div class="tags"><span class="chip">React</span><span class="chip">Vue.js</span><span class="chip">Laravel</span><span class="chip">WordPress</span><span class="chip">M-Pesa API</span></div>
+      <a href="https://www.ujuzicreations.co.ke/" target="_blank" rel="noopener" class="lnk">ujuzicreations.co.ke &nearr;</a>
+    </article>
   </div>
-</div>
+</div></section>
 
 <!-- EXPERIENCE -->
-<div class="sec" id="exp">
-  <div class="sec-hd"><span class="sec-name">Experience</span><span class="sec-num">§ 03</span></div>
-  <div class="exp-item rv">
-    <div class="exp-meta"><div class="exp-date">Dec 2024 — Present</div><div class="exp-co">Riana Infotech</div><div class="exp-role">Software Developer · CX Portals System Lead</div></div>
-    <div class="exp-body"><ul>
-      <li>Deployed scalable Laravel/Node.js services on AWS EC2, achieving 99.9% uptime across 31+ client systems spanning 5 African countries</li>
-      <li>Built .NET 6 backend services for queue management using Entity Framework Core, processing 10,000+ daily transactions with xUnit testing</li>
-      <li>Automated 90% of deployment flows via GitLab CI/CD — release cycles cut from 5 days to under 48 hours for a 5-member team</li>
-      <li>Developed React + Laravel self-check-in kiosks with QR scanning, reducing manual check-in time by 70% at high-volume events</li>
-      <li>Implemented multilingual support (French, English, Swahili, Kinyarwanda, Kirundi) across all feedback and form systems</li>
-      <li>Integrated LDAP auth for NMB Bank Tanzania; built Meta Graph API and Twitter/X social inbox functionality</li>
-      <li>Built Next.js SEO modules improving page performance by 40% and reducing bounce rates by 25%</li>
-    </ul></div>
+<section id="experience" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow rv">03 · Experience</div>
+  <h2 class="h rv">Five years in the trenches of <em>African fintech.</em></h2>
+  <div class="tl">
+    <div class="job now rv">
+      <div class="dt">OCT 2026 to PRESENT</div>
+      <h3>Riana Infotech (Marezi)</h3>
+      <div class="rl">DevSecOps Engineer, interim, alongside Software Developer role</div>
+      <ul>
+        <li>Moved client deployments from manual, untracked releases to <b>GitLab version control</b> and a shared baseline pipeline across the product line</li>
+        <li>Added <b>SAST and dependency scanning</b> stages to CI/CD, with pipelines passing green end to end on first run</li>
+        <li>Lead the <b>ISMS implementation for SOC 2 Type II</b>: 20+ policies, system description and evidence across eight products</li>
+        <li>Remediate scanner findings against target SLAs and harden multi-tenant servers, with Prometheus and Grafana monitoring and alerting</li>
+        <li>Train teammates on Git workflow and secure delivery practices</li>
+      </ul>
+    </div>
+    <div class="job now rv">
+      <div class="dt">DEC 2024 to PRESENT</div>
+      <h3>Riana Infotech</h3>
+      <div class="rl">Software Developer · CX Portals System Lead</div>
+      <ul>
+        <li>Deployed scalable Laravel and Node.js services on AWS EC2, achieving <b>99.9% uptime</b> across 31+ client systems in 5 countries</li>
+        <li>Built .NET 6 queue management services with Entity Framework Core and xUnit, processing <b>10,000+ daily transactions</b></li>
+        <li>Automated 90% of deployment flows with GitLab CI/CD, cutting release cycles <b>from 5 days to under 48 hours</b></li>
+        <li>Built React and Laravel self check-in kiosks with QR scanning, reducing manual check-in time by 70%</li>
+        <li>Shipped multilingual support (French, English, Swahili, Kinyarwanda, Kirundi), LDAP auth for NMB Bank Tanzania, and Meta Graph and X social inboxes</li>
+        <li>Built Next.js SEO modules that improved page performance by 40% and cut bounce rates by 25%</li>
+      </ul>
+    </div>
+    <div class="job now rv">
+      <div class="dt">OCT 2024 to PRESENT</div>
+      <h3>Smartpay Network</h3>
+      <div class="rl">Software Engineer</div>
+      <ul>
+        <li>Developed <b>10+ Go microservices</b> serving 50,000+ users on a blockchain based platform</li>
+        <li>Implemented Kafka async pipelines processing <b>20,000+ events per minute</b> at sub-second latency</li>
+        <li>Engineered JWT auth and RBAC with Go middleware, reducing security incidents by 90%</li>
+        <li>Reached 95% test coverage and cut code duplication by 40% through reusable Go packages</li>
+        <li>Containerised services with Docker and GitLab CI/CD, cutting environment setup time by 70%</li>
+      </ul>
+    </div>
+    <div class="job now rv">
+      <div class="dt">MAR 2024 to PRESENT</div>
+      <h3>Ujuzi Digital Creations</h3>
+      <div class="rl">Co-Founder and Lead Developer</div>
+      <ul>
+        <li>Built 15+ responsive production websites, improving client engagement by 60%</li>
+        <li>Implemented M-Pesa gateways handling <b>KES 3M+</b> in monthly transactions</li>
+        <li>Led 5+ e-commerce projects that grew client revenue by 35%, and ranked 3+ client sites on Google page one</li>
+      </ul>
+    </div>
+    <div class="job rv">
+      <div class="dt">MAR to DEC 2024</div>
+      <h3>TenderSoko Ltd</h3>
+      <div class="rl">Lead Full Stack Developer</div>
+      <ul>
+        <li>Led design and launch of a procurement platform with 1,200+ active users in 6 months</li>
+        <li>Developed 8+ REST APIs including DPO payments and affiliate tracking, and cut query time by 50%</li>
+      </ul>
+    </div>
+    <div class="job rv">
+      <div class="dt">OCT 2022 to FEB 2023</div>
+      <h3>The Risk Protocol</h3>
+      <div class="rl">Software Developer</div>
+      <ul>
+        <li>Integrated payment channels for Faulu, Zanibu and Asante, automating loan processing for 15,000+ borrowers</li>
+        <li>Designed secure APIs to core banking systems for real-time disbursement, reducing manual processing by 60%</li>
+      </ul>
+    </div>
+    <div class="job rv">
+      <div class="dt">JAN to NOV 2022</div>
+      <h3>Frontline Research</h3>
+      <div class="rl">Software Developer</div>
+      <ul>
+        <li>Engineered a data visualisation platform in PHP, Angular and Node.js for 10+ research projects, cutting reporting time by 40%</li>
+      </ul>
+    </div>
   </div>
-  <div class="exp-item rv d1">
-    <div class="exp-meta"><div class="exp-date">Oct 2024 — Present</div><div class="exp-co">Smartpay Network</div><div class="exp-role">Software Engineer</div></div>
-    <div class="exp-body"><ul>
-      <li>Developed 10+ Go microservices — auth, wallets, transactions, adapters — serving 50,000+ users on a blockchain-based platform</li>
-      <li>Implemented Kafka-based async pipelines processing 20,000+ events per minute at sub-second latency</li>
-      <li>Engineered JWT auth and RBAC using Go middleware, reducing security incidents by 90%</li>
-      <li>Achieved 95% test coverage using Go test suites with bou.ke/monkey for dependency patching</li>
-      <li>Refactored legacy HTTP clients into reusable Go packages, cutting code duplication by 40%</li>
-      <li>Deployed containerised services via Docker and GitLab CI/CD, cutting environment setup time by 70%</li>
-    </ul></div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap">
+  <div class="eyebrow rv">04 · Profile</div>
+  <h2 class="h rv">Backend reliability, <em>frontend craft, security by default.</em></h2>
+  <div class="about">
+    <div class="rv">
+      <p>My work sits where <b>reliability, delivery and security</b> meet. I do not just ship features. I run the infrastructure they live on: 93+ concurrent PM2 processes, multi-tenant Apache setups, SSL across 31 deployments, and pipelines that turned five day releases into releases under 48 hours.</p>
+      <div class="quote">"The gap between a prototype and a production system is where most engineers give up. I made that gap my specialty."</div>
+      <p>Before Riana I built payment channels for microfinance partners at The Risk Protocol, data visualisation at Frontline Research and led full stack at TenderSoko. Today I split time between Riana Infotech, Go microservices at Smartpay, and Ujuzi Digital Creations, helping Kenyan businesses get serious online.</p>
+      <p>Right now I am going deeper on <b>AppSec and DevSecOps</b>, holding Cisco certifications in Ethical Hacking and Cyber Threat Management, and working toward AWS AI/ML qualifications after Udacity's AWS AI Practitioner Challenge.</p>
+    </div>
+    <div class="side rv d1">
+      <div class="box"><h4>Current positions</h4><div>DevSecOps Engineer (interim)<small>Riana Infotech, Oct 2026 to present</small></div><div>CX Portals System Lead<small>Riana Infotech, Dec 2024 to present</small></div><div>Software Engineer<small>Smartpay Network, Oct 2024 to present</small></div><div>Co-Founder<small>Ujuzi Digital Creations, Mar 2024 to present</small></div></div>
+      <div class="box"><h4>Education</h4><div>BSc Information Science<small>Kenyatta University, 2017 to 2021, Second Class Upper</small></div><div>Diploma in ICT<small>Institute of Advanced Technology</small></div></div>
+      <div class="box"><h4>Certifications</h4><div>API Security Fundamentals<small>APIsec University, 2025</small></div><div>Ethical Hacker<small>Cisco, 2025</small></div><div>JavaScript Essentials 1<small>Cisco, 2025</small></div><div>Cyber Threat Management<small>Cisco, 2024</small></div></div>
+      <div class="box"><h4>Languages</h4><div>English (Professional)</div><div>Swahili (Native)</div></div>
+    </div>
   </div>
-  <div class="exp-item rv">
-    <div class="exp-meta"><div class="exp-date">Mar 2024 — Present</div><div class="exp-co">Ujuzi Digital Creations</div><div class="exp-role">Co-Founder & Lead Developer</div></div>
-    <div class="exp-body"><ul>
-      <li>Built 15+ responsive production websites — blogs to complex e-commerce platforms — improving client engagement by 60%</li>
-      <li>Implemented M-Pesa payment gateways (standard and checkout) handling KES 3M+ in monthly transactions</li>
-      <li>Led 5+ e-commerce projects increasing client revenue by 35%; maintained 99.9% uptime across 12+ production sites</li>
-      <li>Ranked 3+ client sites on Google SERP page 1 through technical SEO and performance optimisation</li>
-    </ul></div>
-  </div>
-  <div class="exp-item rv d1">
-    <div class="exp-meta"><div class="exp-date">Mar — Dec 2024</div><div class="exp-co">TenderSoko Ltd</div><div class="exp-role">Lead Full Stack Developer</div></div>
-    <div class="exp-body"><ul>
-      <li>Led end-to-end design and launch of procurement platform attracting 1,200+ active users within 6 months</li>
-      <li>Developed 8+ REST APIs including DPO payment integration and affiliate tracking endpoints</li>
-      <li>Engineered database schemas cutting query response time by 50%; zero security incidents post-launch</li>
-    </ul></div>
-  </div>
-  <div class="exp-item rv">
-    <div class="exp-meta"><div class="exp-date">Oct 2022 — Feb 2023</div><div class="exp-co">The Risk Protocol</div><div class="exp-role">Software Developer</div></div>
-    <div class="exp-body"><ul>
-      <li>Integrated payment channels for Faulu, Zanibu, Asante — automated loan processing for 15,000+ borrowers</li>
-      <li>Designed secure APIs interfacing with CORE banking systems for real-time fund disbursement, reducing manual processing by 60%</li>
-      <li>Built REST APIs using ASP.NET Core Web API and Spring Boot</li>
-    </ul></div>
-  </div>
-  <div class="exp-item rv d1">
-    <div class="exp-meta"><div class="exp-date">Jan — Nov 2022</div><div class="exp-co">Frontline Research</div><div class="exp-role">Software Developer</div></div>
-    <div class="exp-body"><ul>
-      <li>Engineered a dynamic data visualisation platform using PHP, Angular 5 and Node.js for 10+ research projects</li>
-      <li>Integrated AmCharts for interactive dashboards, reducing reporting time by 40%</li>
-    </ul></div>
-  </div>
-</div>
+</div></section>
 
 <!-- STACK -->
-<div class="sec" id="stack">
-  <div class="sec-hd"><span class="sec-name">Stack &amp; Tools</span><span class="sec-num">§ 04</span></div>
-  <div class="stack-cols">
-    <div class="scol rv">
-      <div class="scol-t">Backend &amp; Languages</div>
-      <div class="si">Laravel / PHP <span class="dot"></span></div>
-      <div class="si">Go (Golang) <span class="dot"></span></div>
-      <div class="si">Node.js / Express</div>
-      <div class="si">Python / FastAPI</div>
-      <div class="si">.NET 6 / C#</div>
-      <div class="si">Java / Spring Boot</div>
-      <div class="si">Django</div>
-      <div class="si">ASP.NET Core</div>
-      <div class="si">TypeScript / JavaScript</div>
-      <div class="si">SQL — MySQL, PostgreSQL</div>
-    </div>
-    <div class="scol rv d1">
-      <div class="scol-t">Frontend &amp; UI</div>
-      <div class="si">React <span class="dot"></span></div>
-      <div class="si">Next.js <span class="dot"></span></div>
-      <div class="si">Vue.js</div>
-      <div class="si">Vite</div>
-      <div class="si">Tailwind CSS</div>
-      <div class="si">Angular 5</div>
-      <div class="si">jQuery / Blade</div>
-      <div class="si">WordPress / WooCommerce</div>
-      <div class="scol-t mt">Data &amp; Messaging</div>
-      <div class="si">Apache Kafka <span class="dot"></span></div>
-      <div class="si">Redis</div>
-      <div class="si">MongoDB</div>
-      <div class="si">Entity Framework</div>
-    </div>
-    <div class="scol rv d2">
-      <div class="scol-t">Infrastructure &amp; DevOps</div>
-      <div class="si">AWS EC2 / S3 / RDS <span class="dot"></span></div>
-      <div class="si">Elastic Beanstalk / CloudFront</div>
-      <div class="si">Docker</div>
-      <div class="si">PM2</div>
-      <div class="si">Apache / Nginx</div>
-      <div class="si">GitLab CI/CD <span class="dot"></span></div>
-      <div class="si">GitHub Actions</div>
-      <div class="si">Let's Encrypt / SSL</div>
-      <div class="si">Shell Scripting / YAML</div>
-      <div class="scol-t mt">Integrations</div>
-      <div class="si">M-Pesa API <span class="dot"></span></div>
-      <div class="si">Stripe</div>
-      <div class="si">Africa's Talking</div>
-      <div class="si">Pusher / WebSockets</div>
-      <div class="si">Meta Graph API</div>
-      <div class="si">Twitter/X API</div>
-      <div class="si">LDAP</div>
-      <div class="si">DPO Payments</div>
-    </div>
+<section id="stack" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow rv">05 · Toolbox</div>
+  <h2 class="h rv">Stack <em>and tools.</em></h2>
+  <div class="stk">
+    <div class="sc rv"><h3>Backend and languages</h3><div class="pills"><span class="pill hot">Laravel / PHP</span><span class="pill hot">Go</span><span class="pill">Node.js</span><span class="pill">Python / FastAPI</span><span class="pill">.NET 6 / C#</span><span class="pill">Java / Spring Boot</span><span class="pill">Django</span><span class="pill">TypeScript</span><span class="pill">MySQL</span><span class="pill">PostgreSQL</span></div></div>
+    <div class="sc rv d1"><h3>Frontend and data</h3><div class="pills"><span class="pill hot">React</span><span class="pill hot">Next.js</span><span class="pill">Vue.js</span><span class="pill">Vite</span><span class="pill">Tailwind CSS</span><span class="pill">Angular</span><span class="pill">WordPress</span><span class="pill hot">Apache Kafka</span><span class="pill">Redis</span><span class="pill">MongoDB</span></div></div>
+    <div class="sc rv d2"><h3>DevSecOps and cloud</h3><div class="pills"><span class="pill hot">GitLab CI/CD</span><span class="pill hot">SAST and SCA</span><span class="pill hot">Docker</span><span class="pill hot">AWS EC2 / S3 / RDS</span><span class="pill">GitHub Actions</span><span class="pill">Prometheus / Grafana</span><span class="pill">PM2</span><span class="pill">Nginx / Apache</span><span class="pill">Let's Encrypt</span><span class="pill">SOC 2 / ISMS</span><span class="pill">Shell and YAML</span></div></div>
+    <div class="sc rv" style="grid-column:1/-1"><h3>Integrations</h3><div class="pills"><span class="pill hot">M-Pesa API</span><span class="pill">Stripe</span><span class="pill">Africa's Talking</span><span class="pill">Pusher WebSockets</span><span class="pill">Meta Graph API</span><span class="pill">X API</span><span class="pill">LDAP</span><span class="pill">DPO Payments</span></div></div>
   </div>
-</div>
+</div></section>
 
 <!-- CONTACT -->
-<div class="sec" id="contact">
-  <div class="sec-hd"><span class="sec-name">Contact</span><span class="sec-num">§ 05</span></div>
-  <div class="contact-grid">
-    <div class="contact-l rv">
-      <h2 class="contact-hed">Let's build something<br><em>worth shipping.</em></h2>
-      <p class="contact-dek">Open to full-time roles, contract work, and interesting problems. Whether you need a backend architect, a full-stack engineer, or someone who can take a system from spec to production across multiple countries — let's talk.</p>
-      <a href="mailto:ochi.george97@gmail.com" class="email-lnk">ochi.george97@gmail.com</a>
-      <div class="avail"><span class="avail-dot"></span>Available for new projects · EAT (UTC +3)</div>
-    </div>
-    <div class="contact-rule"></div>
-    <div class="contact-r rv d1">
-      <div class="ctable">
-        <a href="https://github.com/georgeodhiambo12" target="_blank" rel="noopener" class="ct"><span class="ct-k">GitHub</span><span class="ct-v">georgeodhiambo12</span><span class="ct-a">↗</span></a>
-        <a href="https://linkedin.com/in/george-ochieng-a3b9b1193" target="_blank" rel="noopener" class="ct"><span class="ct-k">LinkedIn</span><span class="ct-v">george-ochieng</span><span class="ct-a">↗</span></a>
-        <a href="https://www.ujuzicreations.co.ke/" target="_blank" rel="noopener" class="ct"><span class="ct-k">Agency</span><span class="ct-v">ujuzicreations.co.ke</span><span class="ct-a">↗</span></a>
-        <a href="https://riana.co" target="_blank" rel="noopener" class="ct"><span class="ct-k">Employer</span><span class="ct-v">riana.co</span><span class="ct-a">↗</span></a>
-        <a href="tel:+254745058878" class="ct"><span class="ct-k">Phone</span><span class="ct-v">+254 745 058 878</span><span class="ct-a">↗</span></a>
-        <a href="assets/George_Ochieng_CV.pdf" target="_blank" class="ct"><span class="ct-k">CV / Resume</span><span class="ct-v">Download PDF</span><span class="ct-a">↓</span></a>
-      </div>
-    </div>
+<section class="contact" id="contact"><div class="wrap">
+  <div class="eyebrow rv" style="justify-content:center">06 · Contact</div>
+  <h2 class="h rv">Let's build something <em>worth shipping, securely.</em></h2>
+  <p class="sub rv d1">Open to full-time roles, contract work and interesting problems. Backend architect, full stack engineer or DevSecOps, from spec to production across multiple countries.</p>
+  <a href="mailto:ochiengbuilds@gmail.com" class="mail rv">ochiengbuilds@gmail.com</a>
+  <div class="soc rv">
+    <a href="https://linkedin.com/in/george-ochieng-a3b9b1193" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+    <a href="https://github.com/georgeodhiambo12" target="_blank" rel="noopener">GitHub &nearr;</a>
+    <a href="https://www.ujuzicreations.co.ke/" target="_blank" rel="noopener">Ujuzi Creations &nearr;</a>
+    <a href="https://riana.co" target="_blank" rel="noopener">Riana Infotech &nearr;</a>
   </div>
-</div>
+  <div class="ph">+254 745 058 878</div>
+</div></section>
+</main>
 
-<footer>
-  <div class="ft-l">© 2025 George Ochieng · Nairobi, Kenya</div>
-  <div class="ft-c">Ochieng</div>
-  <div class="ft-r">Full Stack Engineer<br>ochi.george97@gmail.com</div>
-</footer>
+<footer><div class="wrap"><span>&copy; 2026 George Ochieng · Nairobi, Kenya</span><span>Full Stack and DevSecOps Engineer</span></div></footer>
 
 <script>
-  const cur = document.getElementById('cursor');
-  const ch = document.getElementById('cursor-h');
-  const cv = document.getElementById('cursor-v');
-  let mx=0,my=0;
-  document.addEventListener('mousemove',e=>{
-    mx=e.clientX; my=e.clientY;
-    cur.style.left=mx+'px'; cur.style.top=my+'px';
-    ch.style.left=mx+'px'; ch.style.top=my+'px';
-    cv.style.left=mx+'px'; cv.style.top=my+'px';
-  });
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  window.addEventListener('scroll',()=>{
-    document.getElementById('progress').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
-    document.getElementById('sticky').classList.toggle('on', window.scrollY>240);
-  });
+  // marquee
+  var items=['Go','Laravel','Next.js','React','Kafka','Docker','GitLab CI/CD','SAST','SCA','AWS','PostgreSQL','FastAPI','.NET 6','Prometheus','M-Pesa','SOC 2','Redis','gRPC','Nginx','PM2'];
+  var t=$('#track');t.innerHTML=items.concat(items).map(function(x){return '<span>'+x+'</span>'}).join('');
 
-  function setupHbg(id){
-    const b=document.getElementById(id);
-    if(!b) return;
-    b.addEventListener('click',()=>{
-      b.classList.toggle('open');
-      document.getElementById('mobMenu').classList.toggle('on');
-    });
+  // scroll bar, nav, glow
+  var nav=$('#nav'),bar=$('#bar');
+  function onScroll(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('solid',h.scrollTop>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.addEventListener('mousemove',function(e){var g=$('#glow');g.style.setProperty('--mx',e.clientX+'px');g.style.setProperty('--my',e.clientY+'px')});
+  $('#burger').addEventListener('click',function(){$('#links').classList.toggle('open')});
+  $$('#links a').forEach(function(a){a.addEventListener('click',function(){$('#links').classList.remove('open')})});
+
+  // typing
+  var roles=['Full Stack Engineer','DevSecOps Engineer','Go Microservices Builder','CI/CD and Security Automation','Systems Builder for African Fintech'];
+  var el=$('#typed'),ri=0,ci=0,del=false;
+  function type(){
+    var w=roles[ri];
+    if(reduce){el.textContent=w;return}
+    el.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+    else if(!del){del=true;setTimeout(type,1500)}
+    else if(ci>0){ci--;setTimeout(type,35)}
+    else{del=false;ri=(ri+1)%roles.length;setTimeout(type,350)}
   }
-  setupHbg('hbg1'); setupHbg('hbg2');
-  document.querySelectorAll('.ml').forEach(a=>{
-    a.addEventListener('click',()=>{
-      document.querySelectorAll('.hbg').forEach(b=>b.classList.remove('open'));
-      document.getElementById('mobMenu').classList.remove('on');
-    });
-  });
+  type();
 
-  const obs=new IntersectionObserver(es=>{
-    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); } });
-  },{threshold:.08});
-  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+  // reveal + counters
+  function count(n){
+    var to=+n.dataset.n,s=n.dataset.s||'';
+    if(reduce){n.textContent=to+s;return}
+    var st=null;
+    function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/1500,1),e=1-Math.pow(1-p,4);n.textContent=Math.round(to*e)+s;if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('on');$$('[data-n]',e.target).forEach(count);if(e.target.dataset&&e.target.dataset.n)count(e.target);io.unobserve(e.target)}
+  })},{threshold:.12});
+  $$('.rv').forEach(function(x){io.observe(x)});
 
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    a.addEventListener('click',e=>{
-      const t=document.querySelector(a.getAttribute('href'));
-      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  // pipeline demo
+  var stg=$$('.stg'),stages=$('#stages'),log=$('#log'),ps=$('#pstatus'),pt=$('#ptxt');
+  var lines=[
+    [['$ git push origin main','']],
+    [['[sast] scanning source for injection, XSS, hard-coded secrets','' ],['[sast] 0 high, 0 critical findings','ok']],
+    [['[sca]  auditing dependency tree against advisories','' ],['[sca]  all packages within policy','ok']],
+    [['[build] docker build -t app:$SHA .','' ],['[build] image built and tagged','ok']],
+    [['[test] running unit and API suites','' ],['[test] all checks passed','ok']],
+    [['[deploy] rolling out to server','' ],['[deploy] healthy. release complete','ok']]
+  ];
+  var idx=-1,vis=false;
+  function add(txt,cls){var d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;log.appendChild(d);while(log.children.length>6)log.removeChild(log.firstChild)}
+  function tick(){
+    idx++;
+    if(idx>stg.length){idx=-1;log.innerHTML='';stg.forEach(function(s){s.className='stg'});stages.style.setProperty('--prog','0%');ps.className='status';pt.textContent='running';setTimeout(tick,900);return}
+    stg.forEach(function(s,i){s.className='stg'+(i<idx?' done':i===idx?' act':'')});
+    if(idx<stg.length){
+      stages.style.setProperty('--prog',(idx/(stg.length-1)*100)+'%');
+      var l=lines[idx];add(l[0][0],l[0][1]);
+      if(l[1])setTimeout(function(){add(l[1][0],l[1][1])},500);
+      setTimeout(tick,1250);
+    }else{
+      stg.forEach(function(s){s.className='stg done'});
+      stages.style.setProperty('--prog','100%');ps.className='status ok';pt.textContent='passed';
+      add('pipeline passed in 4m 12s','ok');
+      setTimeout(tick,3200);
+    }
+  }
+  var po=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!vis){vis=true;tick()}},{threshold:.3});
+  po.observe($('.pipe'));
+
+  // card spotlight + tilt
+  if(!reduce){$$('.proj').forEach(function(c){
+    c.addEventListener('mousemove',function(e){
+      var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      c.style.setProperty('--px',x+'px');c.style.setProperty('--py',y+'px');
+      if(!c.classList.contains('big')&&window.innerWidth>900)c.style.transform='perspective(900px) rotateX('+((y/r.height-.5)*-4)+'deg) rotateY('+((x/r.width-.5)*4)+'deg) translateY(-4px)';
     });
-  });
+    c.addEventListener('mouseleave',function(){c.style.transform=''});
+  })}
+})();
 </script>
 </body>
 </html>
